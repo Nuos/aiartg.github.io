@@ -678,6 +678,46 @@
     <script>
       var WORKS = [
 {
+src: "img/2126666728629555703-1.jpg",
+width: 941, height: 1672,
+alt: "唐代茶室晨光中的半身像，唐代煎茶师跪于小陶风炉旁俯身听声，一手持竹勺悬于铁釜之上、一手稳住青瓷茶碗，青瓷绿交领深V窄袖上衣、深茶色长裙、素布围裙，腰间茶具小囊，身后竹帘半卷、晨光穿过茶烟、青瓷瓶插梅枝，桌上茶饼石磨瓷碗竹水罐与劈柴",
+title: "风炉三沸｜茶烟煎春",
+cat: "portrait", catName: "人物系列",
+desc: "水滚三沸，她俯身听声，青衣的领口让茶烟钻了进去。这一鍑煎好，你们说先敬谁？釜里的水到了第三沸，竹勺还悬着没落——先敬听声的人。",
+note: "（提示词见载体帖 2126666675227594935 全文；成图由作者在该帖自回复中贴出。）",
+prompt: `Image generation prompt:
+
+A photorealistic cinematic portrait, vertical 9:16 composition, in a Tang dynasty tea room in the morning. A beautiful young woman with a full, generous figure, a professional tea master, kneels gracefully beside a small clay brazier, caught at the moment the water in the iron cauldron above the fire reaches its third boil — she leans in slightly, one hand holding a bamboo ladle just above the cauldron, the other steadying a celadon tea bowl, her eyes fixed on the rising bubbles with calm concentration, a faint focused smile. Thin tea steam curls up past her face.
+
+She has cold pale porcelain skin, fine features, gentle brows, her black hair in a neat Tang topknot bun with a plain wooden hairpin, a few loose strands at her temples. She wears a practical yet refined Tang outfit: a pale celadon-green cross-collar top recut with an elegant deep V neckline, narrow sleeves, a deep tea-brown long skirt, a plain undyed apron-like cloth panel at her front, a small pouch of tea tools at her waist.
+
+Around her, the full Tang tea-brewing set laid out in order on a low wooden table: a round tea cake on a woven tray, a stone tea mill, celadon and white porcelain bowls, a bamboo water jar, split pine firewood. Behind her, a bamboo blind half raised, morning light falling in a soft shaft through the steam, a plum branch in a celadon vase. Warm firelight from the brazier below, cool morning fill from the window, shallow depth of field, real skin texture with fine pores, fine detail, low noise.
+
+Negative:
+modern teapot, glass teapot, Japanese tea ceremony, matcha whisk, tanned skin, heavy makeup, stiff pose, deformed hands, extra fingers, fused fingers, cartoon, anime, illustration, heavy grain, text, watermark, logo`,
+post: "https://x.com/sandmrk/status/2126666728629555703"
+},
+{
+src: "img/2126653255778460053-1.jpg",
+width: 941, height: 1672,
+alt: "星云深处漂浮的全身像，女神般的年轻女子身着星云雾泳装，紫粉气云与银链轨道环绕，胸前银星吊坠、胯边星星吊饰，半透明星云纱自胯边飘散，身后螺旋星系与闪烁星尘",
+title: "星云泳装｜梦幻版",
+cat: "portrait", catName: "人物系列",
+desc: "把星云穿在身上了。面料不是布，是凝固的星云雾——紫粉气云软软融在一起，银链绕身像轨道，星星坠在胯边。她漂浮在星云深处，裙摆化作星尘，整片星空都成了她的衣裳。",
+note: "（提示词见主帖 2126516245742879128 全文；成图由作者在该帖自回复中贴出。提示词描述的即本图星云中漂浮的女子，与主帖陈列图不同，故以本帖上架。）",
+prompt: `Image generation prompt:
+
+A photorealistic cinematic portrait, vertical 9:16 composition, dreamy and ethereal. A goddess-like young woman with cold pale porcelain skin floats weightlessly in the heart of a nebula, her body in a graceful drifting pose — one arm extended softly to the side, the other bent near her shoulder, her legs trailing gently as if carried by a slow current, her head slightly tilted with a serene, natural expression, eyes open and gazing calmly toward the viewer. Her long dark hair floats around her head in slow waves, strands drifting upward.
+
+She wears a swimsuit made of soft nebula mist: gentle clouds of violet, lavender, rose pink and pale teal billowing into each other across the cups and briefs, glowing faintly from within, sprinkled with tiny stars, the edges dissolving into wisps of coloured fog. Fine silver chains loop around her body like orbital rings, a small silver star charm at her chest and tiny star charms dangling at her hips. Long translucent streamers of nebula gauze drift from her hips, fading from violet to pink, filled with glittering star dust, floating far out into the clouds around her.
+
+Around her, pastel nebula clouds in violet and rose drift in soft focus, a spiral galaxy glowing softly in the distance, stars twinkling through thin cosmic mist, motes of star dust floating past her skin. Soft diffused violet light wraps her body, a gentle glow on her face, real skin texture with fine pores, fine detail, low noise.
+
+Negative:
+pearl, shell charm, ocean, water, foam, stiff pose, standing on ground, tanned skin, cartoon, anime, illustration, harsh light, deformed hands, extra fingers, fused fingers, heavy grain, text, watermark, logo`,
+post: "https://x.com/sandmrk/status/2126653255778460053"
+},
+{
 src: "img/2126290901102469307-1.jpg",
 width: 941, height: 1672,
 alt: "古风温泉汤池边的半身像，银白短发黑缎蒙眼的女子坐于灰石池沿，珍珠白亮面高领连体泳装、腿环白蕾丝缎带蝴蝶结，一手撑石一手举至脑后、一膝抬起，身后竹屏纸灯笼暖光、木桶木勺与袅袅蒸汽",
@@ -5108,7 +5148,6 @@ The oversized moon sphere emits a warm ivory-gold glow, showing realistic crater
           navigator.clipboard.writeText(location.href).then(done, function () { fallback(); });
         } else { fallback(); }
       });
-
       /* ---------- 单幅深链：带锚点打开页面时直达该幅 ---------- */
       var hashMatch = /^#no-(\d+)$/.exec(location.hash || "");
       if (hashMatch) {
