@@ -373,11 +373,18 @@
       /* ---------- 影像 ---------- */
       .videos-wrap { scroll-margin-top: 52px; padding-top: clamp(18px, 2.8vw, 28px); padding-bottom: 2px; }
       .vcard video {
-        display: block; width: 100%; height: auto; max-height: 460px;
-        background: var(--paper-2);
+        position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+        object-fit: contain; background: transparent;
+      }
+      /* 虚化衬底：封面图放大虚化垫底，前景 video 按 contain 完整显示，空带透出衬底 */
+      .vcard .vmedia .vbackdrop {
+        position: absolute; inset: 0; width: 100%; height: 100%;
+        object-fit: cover; object-position: 50% 50%;
+        filter: blur(16px) brightness(0.78); transform: scale(1.15);
+        pointer-events: none; -webkit-user-drag: none; user-select: none;
       }
       /* 视频区分标记：媒体区左上角「视频」小签（朱砂底、白字＋播放三角，不挡播放操作） */
-      .vcard .vmedia { position: relative; display: block; }
+      .vcard .vmedia { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--paper-2); }
       .vcard .vbadge {
         position: absolute; top: 8px; left: 8px; z-index: 2;
         display: inline-flex; align-items: center; gap: 4px;
@@ -5288,7 +5295,7 @@ The oversized moon sphere emits a warm ivory-gold glow, showing realistic crater
         card.className = "card vcard rv";
         card.style.setProperty("--d", (i % 2) * 0.08 + "s");
         card.innerHTML =
-          '<span class="vmedia"><video src="' + v.video_url + '" poster="img/' + v.id + '-v.jpg" controls preload="none" playsinline referrerpolicy="no-referrer"></video>' +
+          '<span class="vmedia"><img class="vbackdrop" src="img/' + v.id + '-v.jpg" alt="" aria-hidden="true" draggable="false" loading="lazy" decoding="async" /><video src="' + v.video_url + '" poster="img/' + v.id + '-v.jpg" controls preload="none" playsinline referrerpolicy="no-referrer"></video>' +
           '<span class="vbadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>视频</span></span>' +
           '<figcaption class="plaque"><span class="card-top vopen" data-vopen="' + i + '" role="button" tabindex="0" aria-label="打开《' + v.title + '》影像详情"><span class="no">影像 No.' + num + '</span>' +
           '<span class="vdate">' + vDateStr(v.created_at) + '</span></span>' +
