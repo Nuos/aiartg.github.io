@@ -5388,9 +5388,7 @@ The oversized moon sphere emits a warm ivory-gold glow, showing realistic crater
       }
       vlbCopy.addEventListener("click", function () { vCopyText(VSORTED[vCurrent].prompt, vlbCopy); });
       vlbCopyTop.addEventListener("click", function () { vCopyText(VSORTED[vCurrent].prompt, vlbCopyTop); });
-      vlbCopyLink.addEventListener("click", function () {
-        vCopyText(location.href.split("#")[0] + "#v-" + VSORTED[vCurrent].vno, vlbCopyLink);
-      });
+      vlbCopyLink.addEventListener("click", function () { vCopyText(location.href.split("#")[0] + "#v-" + VSORTED[vCurrent].vno, vlbCopyLink); });
       document.getElementById("vlbClose").addEventListener("click", closeVlb);
       document.getElementById("vlbPrev").addEventListener("click", function () { vShow(vCurrent - 1); });
       document.getElementById("vlbNext").addEventListener("click", function () { vShow(vCurrent + 1); });
@@ -5556,25 +5554,27 @@ The oversized moon sphere emits a warm ivory-gold glow, showing realistic crater
       }
       lbCopy.addEventListener("click", function () { copyPrompt(lbCopy); });
       lbCopyTop.addEventListener("click", function () { copyPrompt(lbCopyTop); });
-      lbCopyLink.addEventListener("click", function () {
-        var origHtml = lbCopyLink.innerHTML;
+      function copyLink(btn) {
+        var text = location.href.split("#")[0] + "#no-" + (WORKS.length - current);
+        var origHtml = btn.innerHTML;
         function done() {
-          lbCopyLink.textContent = "✓ 已复制";
-          setTimeout(function () { lbCopyLink.innerHTML = origHtml; }, 1600);
+          btn.textContent = "✓ 已复制";
+          setTimeout(function () { btn.innerHTML = origHtml; }, 1600);
         }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, function () { fallback(); });
+        } else { fallback(); }
         function fallback() {
           var ta = document.createElement("textarea");
-          ta.value = location.href;
+          ta.value = text;
           ta.style.position = "fixed"; ta.style.opacity = "0";
           document.body.appendChild(ta);
           ta.select();
-          try { if (document.execCommand("copy")) done(); } catch (e) {}
+          try { document.execCommand("copy"); done(); } catch (e) {}
           document.body.removeChild(ta);
         }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(location.href).then(done, function () { fallback(); });
-        } else { fallback(); }
-      });
+      }
+      lbCopyLink.addEventListener("click", function () { copyLink(lbCopyLink); });
       /* ---------- 单幅深链：带锚点打开页面时直达该幅 ---------- */
       var hashMatch = /^#no-(\d+)$/.exec(location.hash || "");
       if (hashMatch) {
@@ -5653,7 +5653,7 @@ The oversized moon sphere emits a warm ivory-gold glow, showing realistic crater
 
       /* ---------- 分页：展厅页 / 影像页整页切换 ---------- */
       var currentPage = "gallery";
-      var pageGalleryEls = [document.getElementById("exhibition"), document.getElementById("about"), document.getElementById("author")];
+      var pageGalleryEls = [document.getElementById("exhibition")];
       var pageVideosEl = document.getElementById("videos");
       var tabGallery = document.getElementById("tabGallery");
       var tabVideos = document.getElementById("tabVideos");
@@ -5688,7 +5688,6 @@ The oversized moon sphere emits a warm ivory-gold glow, showing realistic crater
           if (target === "gallery" || target === "videos") {
             showPage(target, { scroll: true });
           } else {
-            showPage("gallery");
             var el = document.getElementById(target);
             if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
           }
