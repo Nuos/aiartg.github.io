@@ -3,6 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="referrer" content="no-referrer" />
     <meta name="color-scheme" content="light dark" />
     <meta name="description" content="AI Art Gallery · 丹青画廊——只陈列发布在 X 上的 AI 绘画作品，每幅附原帖链接与可复制的提示词全文。" />
     <meta property="og:type" content="website" />
@@ -629,7 +630,7 @@
             <span class="bars" aria-hidden="true"><i></i><i></i><i></i></span>菜单<span class="chev" aria-hidden="true">▾</span>
           </button>
           <nav class="menu-panel" id="menuPanel" aria-label="页面导航">
-            <a href="#gallery" data-page-link="gallery">展厅<small>COLLECTION</small></a>
+            <a href="#gallery" data-page-link="gallery">图像<small>IMAGES</small></a>
             <a href="#videos" data-page-link="videos">影像<small>VIDEO</small></a>
             <a href="#about" data-page-link="about">关于<small>ABOUT</small></a>
             <a href="#author" data-page-link="author">关注<small>FOLLOW</small></a>
@@ -659,7 +660,7 @@
 
     <div class="pagebar wrap">
       <div class="page-tabs" role="tablist" aria-label="页面切换">
-        <button class="page-tab on" type="button" id="tabGallery" role="tab" aria-selected="true">展厅<small>COLLECTION</small></button>
+        <button class="page-tab on" type="button" id="tabGallery" role="tab" aria-selected="true">图像<small>IMAGES</small></button>
         <button class="page-tab" type="button" id="tabVideos" role="tab" aria-selected="false">影像<small>VIDEO</small></button>
       </div>
       <div class="search-row">
@@ -784,7 +785,7 @@
         <figure class="wide">
           <div class="lb-imgwrap">
             <div class="lb-stage">
-              <video id="vlbVideo" controls autoplay playsinline></video>
+              <video id="vlbVideo" controls autoplay playsinline referrerpolicy="no-referrer"></video>
             </div>
           </div>
           <figcaption>
@@ -5267,7 +5268,7 @@ The oversized moon sphere emits a warm ivory-gold glow, showing realistic crater
         card.className = "card vcard rv";
         card.style.setProperty("--d", (i % 2) * 0.08 + "s");
         card.innerHTML =
-          '<span class="vmedia"><video src="' + v.video_url + '" controls preload="none" playsinline></video>' +
+          '<span class="vmedia"><video src="' + v.video_url + '" controls preload="none" playsinline referrerpolicy="no-referrer"></video>' +
           '<span class="vbadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>视频</span></span>' +
           '<figcaption class="plaque"><span class="card-top vopen" data-vopen="' + i + '" role="button" tabindex="0" aria-label="打开《' + v.title + '》影像详情"><span class="no">影像 No.' + num + '</span>' +
           '<span class="vdate">' + vDateStr(v.created_at) + '</span></span>' +
