@@ -5288,7 +5288,7 @@ The oversized moon sphere emits a warm ivory-gold glow, showing realistic crater
         card.className = "card vcard rv";
         card.style.setProperty("--d", (i % 2) * 0.08 + "s");
         card.innerHTML =
-          '<span class="vmedia"><video src="' + v.video_url + '" controls preload="none" playsinline referrerpolicy="no-referrer"></video>' +
+          '<span class="vmedia"><video src="' + v.video_url + '" poster="img/' + v.id + '-v.jpg" controls preload="none" playsinline referrerpolicy="no-referrer"></video>' +
           '<span class="vbadge" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>视频</span></span>' +
           '<figcaption class="plaque"><span class="card-top vopen" data-vopen="' + i + '" role="button" tabindex="0" aria-label="打开《' + v.title + '》影像详情"><span class="no">影像 No.' + num + '</span>' +
           '<span class="vdate">' + vDateStr(v.created_at) + '</span></span>' +
@@ -5321,6 +5321,7 @@ The oversized moon sphere emits a warm ivory-gold glow, showing realistic crater
         var num = String(v.vno).padStart(2, "0");
         var date = vDateStr(v.created_at);
         vlbVideo.src = v.video_url;
+        vlbVideo.poster = "img/" + v.id + "-v.jpg";
         vlbTitle.textContent = "《" + v.title + "》";
         vlbMeta.textContent = "影像 No." + num + " · " + date;
         vlbDesc.textContent = v.desc;
