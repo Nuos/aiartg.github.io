@@ -314,6 +314,26 @@
         .page-tab { transition: none; }
       }
 
+      /* ---------- 专题筛选签（仅图像页） ---------- */
+      .topic-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 18px; }
+      .topic-chip {
+        display: inline-flex; align-items: baseline; gap: 6px;
+        padding: 6px 14px; cursor: pointer;
+        background: var(--panel); color: var(--ink-2);
+        border: 1px solid var(--line-strong); border-radius: 2px;
+        font-family: "Noto Serif SC", "Songti SC", serif; font-weight: 700;
+        font-size: 14px; letter-spacing: 0.08em;
+        transition: background 0.18s, color 0.18s, border-color 0.18s;
+      }
+      .topic-chip .topic-n { font-size: 11px; font-weight: 700; opacity: 0.7; letter-spacing: 0.04em; }
+      .topic-chip:hover { border-color: var(--cinnabar); color: var(--cinnabar); }
+      .topic-chip.on { background: var(--cinnabar); border-color: var(--cinnabar-deep); color: #fff7e8; }
+      .topic-chip.on:hover { color: #fff7e8; }
+      .topic-chip:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) {
+        .topic-chip { transition: none; }
+      }
+
       .imgbtn { all: unset; display: block; width: 100%; cursor: zoom-in; aspect-ratio: 3 / 4; overflow: hidden; background: var(--paper-2); }
       .imgbtn:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
       .plaque { min-width: 0; flex: 1 1 auto; }
@@ -711,6 +731,7 @@
         <span class="rule"></span>
         <span class="note" id="galleryNote">在展作品 <b id="workCount">5</b> 幅 · 全部来自 X 帖子 · 每幅附原帖与提示词</span>
       </div>
+      <div class="topic-row" id="topicRow" role="group" aria-label="按专题筛选"></div>
       <div class="grid" id="grid"></div>
       <p class="search-empty" id="searchEmpty" hidden></p>
     </main>
@@ -871,7 +892,8 @@ desc: `马车停在巷口，她掀帘探身，朝镜头这边看过来。
 车里很暗，只有她是亮的——像一句没说出口的话，先探出了头。
 
 这张你会配哪个词牌名？`,
-post: "https://x.com/sandmrk/status/2127320578432684364"
+post: "https://x.com/sandmrk/status/2127320578432684364",
+topic: "国风古装"
 },
 {
 src: "img/2127338971055472731-1.jpg",
@@ -882,7 +904,8 @@ alts: ["唐代绸缎庄内的近景半身像，女掌柜坐在木柜台后，右
 title: "绸缎庄老板娘",
 cat: "portrait", catName: "人物系列",
 desc: "这样的老板娘，你还赊账吗？这眼神谁顶得住？！账本摊在面前，笔尖还沾着墨，她抬眼那一下，精明里带钩。心跳漏了一拍，这哪是来买东西的，这是来交账的。绛红襦裙配金步摇，玉坠子在锁骨边晃，算盘打得比心跳还快。毛孔和细绒毛都看得清清楚楚，这真实感绝了。你觉得她这家店一年能赚多少银子？",
-post: "https://x.com/sandmrk/status/2127338971055472731"
+post: "https://x.com/sandmrk/status/2127338971055472731",
+topic: "唐风"
 },
 {
 src: "img/2127336391692718258-1.jpg",
@@ -891,7 +914,8 @@ alt: "月夜庭院中的半身像，年轻女子端坐于木质琴桌前双手�
 title: "月下抚琴",
 cat: "portrait", catName: "人物系列",
 desc: "这个绝对意境拉满了！月亮升到亭子上面的时候，她的琴还没弹完。八头身的比例坐在琴桌前，腰背是一条缓缓的 S。淡紫襦裙铺在青石板上，银线梅花在月光里一闪一闪。她不看人，只看弦——指尖按下去的那一下，比眼神还专注。远处一盏灯笼是暖的，近处满地月光是凉的，她坐在凉暖之间。你们听琴，是听声，还是看人？",
-post: "https://x.com/sandmrk/status/2127336391692718258"
+post: "https://x.com/sandmrk/status/2127336391692718258",
+topic: "唐风"
 },
 {
 src: "img/2127246176663859492-1.jpg",
@@ -901,7 +925,8 @@ title: "熔岩｜真人版",
 cat: "portrait", catName: "人物系列",
 desc: "这件直接着火了。岩浆做成的比基尼在身上流淌，亮滴顺着边缘往下掉，飘带是两道火瀑，火星子溅了一地——原来把一座火山穿在身上，是这个样子。",
 note: "（提示词见主帖 2127230794007806368 全文；成图由作者在该帖自回复中贴出。主帖配图为双玻璃模特陈列版横图、与提示词不符，已跳过；本图为提示词所述真人版。）",
-post: "https://x.com/sandmrk/status/2127246176663859492"
+post: "https://x.com/sandmrk/status/2127246176663859492",
+topic: "水景"
 },
 {
 src: "img/2127050393805070680-1.jpg",
@@ -911,7 +936,8 @@ title: "月下广袖｜凌波真人版",
 cat: "portrait", catName: "人物系列",
 desc: "这哪是走路，分明是御风飞行。月白飘带绕着她盘成大圈，整个人像被月光托着走，前腿绷直点在水面上，后腿拖出一串碎银水花——原来传说里的凌波微步，是这个样子。",
 note: "（提示词见载体帖 2127050399517728859 全文；成图由作者在主帖贴出，主帖另附一条 10 秒 Grok Imagine 动态版，本站仅收录静帧。提示词为英文原文。）",
-post: "https://x.com/sandmrk/status/2127050393805070680"
+post: "https://x.com/sandmrk/status/2127050393805070680",
+topic: "唐风"
 },
 {
 src: "img/2126943231258869946-1.jpg",
@@ -921,7 +947,8 @@ title: "夜上海｜亮片旗袍",
 cat: "portrait", catName: "人物系列",
 desc: "三十年代的交际花，杀伤力原来这么顶。祖母绿缎子洒满金亮片，灯一打满身都是碎金子在烧，衩口只开到大腿一半，黑丝袜口在暗处闪了一下就收回去——原来百乐门里最要命的女人，是这个样子。",
 note: "（提示词见载体帖 2126943117526134790 全文；成图由作者在该帖自回复中贴出。）",
-post: "https://x.com/sandmrk/status/2126943231258869946"
+post: "https://x.com/sandmrk/status/2126943231258869946",
+topic: "旗袍民国"
 },
 {
 src: "img/2126862272337465606-1.jpg",
@@ -931,7 +958,8 @@ title: "流沙金｜黑厅版",
 cat: "portrait", catName: "人物系列",
 desc: "把一座金矿穿在了身上。金沙凝成的泳装在黑厅顶光下流淌，旋纹里全是金属的光，金粉顺着指尖与裙边往下淌——原来一捧金子做成泳装，是这个样子。",
 note: "（提示词见主帖 2126855560817791128 全文；成图由作者在该帖自回复中贴出。主帖配图为玻璃模特陈列版横图、与提示词不符，已跳过；本图为提示词所述真人版。）",
-post: "https://x.com/sandmrk/status/2126862272337465606"
+post: "https://x.com/sandmrk/status/2126862272337465606",
+topic: "水景"
 },
 {
 src: "img/2126666728629555703-1.jpg",
@@ -941,7 +969,8 @@ title: "风炉三沸｜茶烟煎春",
 cat: "portrait", catName: "人物系列",
 desc: "水滚三沸，她俯身听声，青衣的领口让茶烟钻了进去。这一鍑煎好，你们说先敬谁？釜里的水到了第三沸，竹勺还悬着没落——先敬听声的人。",
 note: "（提示词见载体帖 2126666675227594935 全文；成图由作者在该帖自回复中贴出。）",
-post: "https://x.com/sandmrk/status/2126666728629555703"
+post: "https://x.com/sandmrk/status/2126666728629555703",
+topic: "唐风"
 },
 {
 src: "img/2126653255778460053-1.jpg",
@@ -951,7 +980,8 @@ title: "星云泳装｜梦幻版",
 cat: "portrait", catName: "人物系列",
 desc: "把星云穿在身上了。面料不是布，是凝固的星云雾——紫粉气云软软融在一起，银链绕身像轨道，星星坠在胯边。她漂浮在星云深处，裙摆化作星尘，整片星空都成了她的衣裳。",
 note: "（提示词见主帖 2126516245742879128 全文；成图由作者在该帖自回复中贴出。提示词描述的即本图星云中漂浮的女子，与主帖陈列图不同，故以本帖上架。）",
-post: "https://x.com/sandmrk/status/2126653255778460053"
+post: "https://x.com/sandmrk/status/2126653255778460053",
+topic: "水景"
 },
 {
 src: "img/2126290901102469307-1.jpg",
@@ -961,7 +991,8 @@ title: "汤池错时空｜2B",
 cat: "portrait", catName: "人物系列",
 desc: "2B她走错了时空，直接跑到千年温泉汤池边。蒸汽慢慢升起来，银发如雪，黑缎蒙着眼，珍珠白衣沾了一身水汽。她坐在石沿上，像等了谁很久——她推开的，是哪一扇错门？",
 note: "（提示词见主帖 2126264370741313687 全文；成图由作者在该帖自回复中贴出。）",
-post: "https://x.com/sandmrk/status/2126290901102469307"
+post: "https://x.com/sandmrk/status/2126290901102469307",
+topic: "机器人与机甲"
 },
 {
 src: "img/2126268486527967549-1.jpg",
@@ -971,7 +1002,8 @@ title: "金雕擎天｜冷眼压原",
 cat: "portrait", catName: "人物系列",
 desc: "秋原的风，把云都吹低了。她抬起一臂，擎住半边天，金雕展翅，冷眼先盯住你。一人一鹰，谁也不服谁——她这一臂松开，先扑下来的会是什么？",
 note: "（提示词见主帖 2126268415476478078 全文；成图由作者在该帖自回复中贴出。）",
-post: "https://x.com/sandmrk/status/2126268486527967549"
+post: "https://x.com/sandmrk/status/2126268486527967549",
+topic: "唐风"
 },
 {
 src: "img/2125780102357356646-1.jpg",
@@ -981,7 +1013,8 @@ title: "剑器惊鸿｜一舞动四方",
 cat: "portrait", catName: "人物系列",
 desc: "剑未出鞘，满座先屏住了呼吸。红绸过处，剑光比笑声先一步落下——她舞的是剑，还是江山？",
 note: "（提示词见主帖 2125594394300727683 全文；成图由作者在该帖自回复中贴出。）",
-post: "https://x.com/sandmrk/status/2125780102357356646"
+post: "https://x.com/sandmrk/status/2125780102357356646",
+topic: "唐风"
 },
 {
 src: "img/2125554403222651347-1.jpg",
@@ -991,7 +1024,8 @@ title: "唐傀夜戏｜丝落长安",
 cat: "portrait", catName: "人物系列",
 desc: "十指轻抬，木偶先她一步转了头。她从不开口，千言万语都在线那头说尽了。是她在演木偶，还是木偶在演她？",
 note: "（提示词见主帖 2125554296653771021 全文；成图由作者在该帖自回复中贴出。）",
-post: "https://x.com/sandmrk/status/2125554403222651347"
+post: "https://x.com/sandmrk/status/2125554403222651347",
+topic: "唐风"
 },
 {
 src: "img/2125546641126195609-1.jpg",
@@ -1001,7 +1035,8 @@ title: "双生女神｜室内版",
 cat: "portrait", catName: "人物系列",
 desc: "月光从拱窗洒进大理石浴厅，烛光沿着池边次第亮起。银发金装的她倚坐在池沿上，黑发紫晶的她正从雾气里向镜头走来——一张温柔，一张冷峻，同一轮月亮照着两个人。",
 note: "（提示词见主帖 2125425472767143991 全文；成图由作者在该帖自回复中贴出。）",
-post: "https://x.com/sandmrk/status/2125546641126195609"
+post: "https://x.com/sandmrk/status/2125546641126195609",
+topic: "幻想神话"
 },
 {
 src: "img/2125182663778848983-1.jpg",
@@ -1011,7 +1046,8 @@ title: "唐巫夜坛｜铃响幽光",
 cat: "portrait", catName: "人物系列",
 desc: "职业：唐代女巫（巫祝）。铜铃一响，她的眼睛亮了。那不是烛光，是那边世界的光漏进来了。她说今晚有人要回来，你猜，是谁？",
 note: "（提示词为图生图编辑提示词，见伴生帖 2125182539707085126；成图由作者在该帖自回复中贴出。）",
-post: "https://x.com/sandmrk/status/2125182663778848983"
+post: "https://x.com/sandmrk/status/2125182663778848983",
+topic: "唐风"
 },
 {
 src: "img/2124899525320139129-1.jpg",
@@ -1023,7 +1059,8 @@ title: "六指驱魔女道士",
 cat: "portrait", catName: "人物系列",
 desc: "夜里的阵已经亮起来了，黄符一张一张从地上飞起，她压低身子，剑指直直点向镜头，眼神从眉毛底下压下来，像在说，轮到你了。黑雾退到阵外，一步也不敢再近。",
 note: "（提示词见作者载体帖 2125086148171366638 全文。）",
-post: "https://x.com/sandmrk/status/2124899525320139129"
+post: "https://x.com/sandmrk/status/2124899525320139129",
+topic: "国风古装"
 },
 {
 src: "img/2123949368063787463-1.jpg",
@@ -1032,7 +1069,8 @@ alt: "白蕾丝眼带与白蔷薇遮住左眼的东方女子正面特写，右�
 title: "白蕾丝蔷薇",
 cat: "portrait", catName: "人物系列",
 desc: "白蕾丝眼带横过双眼，\n一朵白蔷薇覆住左眼，\n右眼透过薄纱望向镜头。\n黑发松松挽起，\n碎发拂过眉眼；\n黑色蕾丝高领配缎面蝴蝶结，\n白蕾丝长手套轻贴脸颊。\n作者在复刻挑战帖下自言\"确实很难还原啊\"，\n提示词随后附在自回复里。",
-post: "https://x.com/sandmrk/status/2123949368063787463"
+post: "https://x.com/sandmrk/status/2123949368063787463",
+topic: "现代都市"
 },
 {
 src: "img/2123089161909633474-1.jpg",
@@ -1042,7 +1080,8 @@ title: "黑金眼镜娘",
 cat: "portrait", catName: "人物系列",
 desc: "黑缎的挂脖裙配金丝眼镜，\n金莲花胸针点在领口，\n左腿一条龙纹若隐若现。\n她指尖轻触脸颊，\n抬眼看过来，\n冷静又自信。",
 note: "（提示词见作者载体帖 2123195849782301170；作者原话「还不睡吗？是在等提示词吗？」）",
-post: "https://x.com/sandmrk/status/2123089161909633474"
+post: "https://x.com/sandmrk/status/2123089161909633474",
+topic: "现代都市"
 },
 {
 src: "img/2123061833359900850-1.jpg",
@@ -1052,7 +1091,8 @@ title: "孔雀羽冠",
 cat: "portrait", catName: "人物系列",
 desc: "夜色很暗，\n暖光却很温柔。\n孔雀羽在她的冠上亮起金边，\n蓝眼睛直直地望过来，\n端庄得像一位女王。\nGPT 2.6 做的，\n作者又加了滤镜。",
 note: "（提示词见作者载体帖 2122957344120467628）",
-post: "https://x.com/sandmrk/status/2123061833359900850"
+post: "https://x.com/sandmrk/status/2123061833359900850",
+topic: "幻想神话"
 },
 {
 src: "img/2123000436424692201-1.jpg",
@@ -1062,7 +1102,8 @@ title: "竹廊银纱",
 cat: "portrait", catName: "人物系列",
 desc: "竹影一道一道落在身上，\n银灰的纱还带着阳光的温度。\n她坐在竹凳边上，\n手撑着凳面，\n目光越过镜头，\n望向很远的地方。",
 note: "（提示词见作者载体帖 2122837919040000128；作者原话「我这个比较违规。」）",
-post: "https://x.com/sandmrk/status/2123000436424692201"
+post: "https://x.com/sandmrk/status/2123000436424692201",
+topic: "水景"
 },
 {
 src: "img/2122947762081939777-1.jpg",
@@ -1072,7 +1113,8 @@ title: "虹光幻袍·柔光版",
 cat: "portrait", catName: "人物系列",
 desc: "一手轻触星光，\n一手落在腰际。\n虹彩的薄纱还和昨天一样，\n只是光更软了，\n雾更轻了。\n这是《虹光幻袍》的柔光精修版，\n提示词在载体帖里。",
 note: "（与 No.153 同造型柔光精修版；提示词见作者载体帖 2122888247860986017）",
-post: "https://x.com/sandmrk/status/2122947762081939777"
+post: "https://x.com/sandmrk/status/2122947762081939777",
+topic: "国风古装"
 },
 {
 src: "img/2122689902089486743-1.jpg",
@@ -1084,7 +1126,8 @@ title: "象牙钩针",
 cat: "portrait", catName: "人物系列",
 desc: "哈哈，答案揭晓 第二张是提示词",
 note: "（同款象牙白钩针连体裤三境，图2最贴合提示词场景；提示词见作者提示词载体帖 2122600578920714404）",
-post: "https://x.com/sandmrk/status/2122689902089486743"
+post: "https://x.com/sandmrk/status/2122689902089486743",
+topic: "水景"
 },
 {
 src: "img/2122576235452834011-1.jpg",
@@ -1094,7 +1137,8 @@ title: "赤金鎏影·盛唐绝色贵妃",
 cat: "portrait", catName: "人物系列",
 desc: "这下凉快了 驴兄诚不欺 做不出来找他",
 note: "（提示词为怪侠一只驴 @jackchen1919《赤金鎏影·盛唐绝色贵妃》，见其原帖 2122547527475941640，本帖引用该帖；作者自回复确认按此提示词生成）",
-post: "https://x.com/sandmrk/status/2122576235452834011"
+post: "https://x.com/sandmrk/status/2122576235452834011",
+topic: "唐风"
 },
 {
 src: "img/2122491247017550239-1.jpg",
@@ -1106,7 +1150,8 @@ title: "纱后回眸",
 cat: "portrait", catName: "人物系列",
 desc: "风把纱吹起来，\n她回头看了一眼。\n肩是裸的，\n辫子垂在胸前。\n额间的珠子晃了晃，\n像水面上的光。\n你说，\n她这一回头是在等谁呢？",
 note: "（提示词见作者提示词载体帖 2122492960717815968）",
-post: "https://x.com/sandmrk/status/2122491247017550239"
+post: "https://x.com/sandmrk/status/2122491247017550239",
+topic: "国风古装"
 },
 {
 src: "img/2122360777663541357-1.jpg",
@@ -1116,7 +1161,8 @@ title: "紫缎床畔",
 cat: "portrait", catName: "人物系列",
 desc: "我不知道，我啥都不知道啊",
 note: "（提示词见作者提示词载体帖 2122608054286053719）",
-post: "https://x.com/sandmrk/status/2122360777663541357"
+post: "https://x.com/sandmrk/status/2122360777663541357",
+topic: "现代都市"
 },
 {
 src: "img/2122310538302763198-1.jpg",
@@ -1128,7 +1174,8 @@ title: "虹光幻袍·四模型版",
 cat: "portrait", catName: "人物系列",
 desc: "尽力了。\n分别是 GPT 2.6、即梦 5.5、Muse、Grok。\n感觉即梦的更好呢。",
 note: "（同一提示词四模型复刻原帖神作；与 No.153 同一提示词，提示词见作者自回复载体帖 2122310542832595388；图序依次为 GPT 2.6、即梦 5.5、Muse、Grok，按作者所列顺序）",
-post: "https://x.com/sandmrk/status/2122310538302763198"
+post: "https://x.com/sandmrk/status/2122310538302763198",
+topic: "国风古装"
 },
 {
 src: "img/2122253469801480350-1.jpg",
@@ -1140,7 +1187,8 @@ title: "虹光幻袍",
 cat: "portrait", catName: "人物系列",
 desc: "这个我复刻不出来……\n靠你们了。\n第一张原图，要求文生图。",
 note: "（复刻他人原作设计；首图为图生图复刻的原图，其余五图为同一提示词直出、不垫图；与 No.154 同一提示词，提示词见作者载体帖 2122310542832595388）",
-post: "https://x.com/sandmrk/status/2122253469801480350"
+post: "https://x.com/sandmrk/status/2122253469801480350",
+topic: "国风古装"
 },
 {
 src: "img/2122218024132546920-1.jpg",
@@ -1152,7 +1200,8 @@ title: "绿洲茶叙",
 cat: "portrait", catName: "人物系列",
 desc: "棕榈的影子落在毯上，\n葡萄在铜盘里发亮。\n她的辫子垂过腰际，\n金链子轻轻晃着。\n沙漠的风很远，\n这一小片绿洲很静。\n你说，\n她在等谁来喝茶呢？",
 note: "（提示词见作者自回复载体帖 2122220174032196033）",
-post: "https://x.com/sandmrk/status/2122218024132546920"
+post: "https://x.com/sandmrk/status/2122218024132546920",
+topic: "其他"
 },
 {
 src: "img/2122183532399448375-1.jpg",
@@ -1164,7 +1213,8 @@ title: "玉兰池边",
 cat: "portrait", catName: "人物系列",
 desc: "玉兰开在枝头，\n也落在她的衣上。\n池水把日光揉碎了，\n撒了满地花瓣。\n她搁下笔抬起头，\n像刚想起什么事。\n这一池春水，\n是为谁静的呢？",
 note: "（提示词见作者自回复载体帖 2122183774633132534）",
-post: "https://x.com/sandmrk/status/2122183532399448375"
+post: "https://x.com/sandmrk/status/2122183532399448375",
+topic: "国风古装"
 },
 {
 src: "img/2121936663236780441-1.jpg",
@@ -1174,7 +1224,8 @@ title: "云上宫阙",
 cat: "portrait", catName: "人物系列",
 desc: "云上的宫阙亮着灯，\n她站在花影里回头。\n蓝裙子缀满了金线，\n粉纱被风托起来，\n像一句没说完的梦。\n她眉间落了一点花粉，\n是刚从春天里走出来吗？",
 note: "（提示词见作者引用载体帖 2121939964778950678 全文＋续篇 2121939968843186284）",
-post: "https://x.com/sandmrk/status/2121936663236780441"
+post: "https://x.com/sandmrk/status/2121936663236780441",
+topic: "国风古装"
 },
 {
 src: "img/2121643164851417538-1.jpg",
@@ -1186,7 +1237,8 @@ title: "圣泉边的骑士公主·Grok 版",
 cat: "portrait", catName: "人物系列",
 desc: "@grok 表现也不错。",
 note: "（Grok Imagine 生成；与 No.148 同一提示词，提示词见作者引用载体帖 2121641895164310014，本帖引用该载体帖）",
-post: "https://x.com/sandmrk/status/2121643164851417538"
+post: "https://x.com/sandmrk/status/2121643164851417538",
+topic: "幻想神话"
 },
 {
 src: "img/2121640076912505108-1.jpg",
@@ -1196,7 +1248,8 @@ title: "圣泉边的骑士公主",
 cat: "portrait", catName: "人物系列",
 desc: "复刻了一下。",
 note: "（复刻 @uki_hajime 骑士公主原帖 2121386693072990326；提示词见作者引用载体帖 2121641895164310014）",
-post: "https://x.com/sandmrk/status/2121640076912505108"
+post: "https://x.com/sandmrk/status/2121640076912505108",
+topic: "幻想神话"
 },
 {
 src: "img/2121514848370737434-1.jpg",
@@ -1205,7 +1258,8 @@ alt: "紫丁香花雾里，淡紫薄纱长裙女子背对镜头回头望来，�
 title: "背影留给春天",
 cat: "portrait", catName: "人物系列",
 desc: "她背对着花影，\n回头看你。\n月亮别在发间，\n珠串垂到肩后。\n手拈着纱袖，\n像拈着一缕雾。\n背影留给春天，\n这一眼只给你。\n你说回头的人，\n心里都藏着话吧？",
-post: "https://x.com/sandmrk/status/2121514848370737434"
+post: "https://x.com/sandmrk/status/2121514848370737434",
+topic: "国风古装"
 },
 {
 src: "img/2121499758472896721-1.jpg",
@@ -1215,7 +1269,8 @@ title: "让我和你喝几杯吧",
 cat: "portrait", catName: "人物系列",
 desc: "让我和你喝几杯吧。",
 note: "（提示词来自 @AIjee_tpe 原帖 2121422605957951573 的自回复 Ref. Prompt；本图为作者用该提示词生成的版本）",
-post: "https://x.com/sandmrk/status/2121499758472896721"
+post: "https://x.com/sandmrk/status/2121499758472896721",
+topic: "现代都市"
 },
 {
 src: "img/2121241084248612965-1.jpg",
@@ -1226,7 +1281,8 @@ alts: ["地铁车厢里，一身黑西装的长发女子倚着白色车门低头
 title: "地铁女孩",
 cat: "portrait", catName: "人物系列",
 desc: "喜欢的自己回家生一个吧",
-post: "https://x.com/sandmrk/status/2121241084248612965"
+post: "https://x.com/sandmrk/status/2121241084248612965",
+topic: "现代都市"
 },
 {
 src: "img/2121187823185191211-1.jpg",
@@ -1237,7 +1293,8 @@ alts: ["江南水榭里，红裙金线女子斜倚雕花木长椅，指尖绕着
 title: "海棠月洞窗",
 cat: "portrait", catName: "人物系列",
 desc: "海棠开在月洞窗外，\n红裙的金线，\n顺着榻边一路淌进水光里。\n她指尖绕着一缕散下来的发，\n眼里的笑，\n比春水先一步漾开。\n你说，这园子的春天，\n是从花先开始的，\n还是从她抬眼那一刻开始的？",
-post: "https://x.com/sandmrk/status/2121187823185191211"
+post: "https://x.com/sandmrk/status/2121187823185191211",
+topic: "国风古装"
 },
 {
 src: "img/2121146814661529724-1.jpg",
@@ -1248,7 +1305,8 @@ alts: ["星空夜樱下，宝石蓝汉服女子回身望向镜头，发光的蓝
 title: "夜花对视",
 cat: "portrait", catName: "人物系列",
 desc: "这一回她转过身来，\n站到了你面前。\n一只手扶着花枝，\n一只手攥着星光。\n披帛绕了她一圈，\n像怕她走远似的。\n夜里开的花不说话，\n她也不说话。\n你们说，这样的对视，\n谁先眨眼谁就输了吗？",
-post: "https://x.com/sandmrk/status/2121146814661529724"
+post: "https://x.com/sandmrk/status/2121146814661529724",
+topic: "国风古装"
 },
 {
 src: "img/2121111762439459054-1.jpg",
@@ -1257,7 +1315,8 @@ alt: "夏夜月光下，女子枕着竹枕仰躺在雕花木榻上，俯拍视�
 title: "月下纱影",
 cat: "portrait", catName: "人物系列",
 desc: "为啥我有个唇钉？",
-post: "https://x.com/sandmrk/status/2121111762439459054"
+post: "https://x.com/sandmrk/status/2121111762439459054",
+topic: "国风古装"
 },
 {
 src: "img/2121088602256093209-1.jpg",
@@ -1268,7 +1327,8 @@ alts: ["棂窗暖光里，明代贵妇半身而立，鬓边簪一朵白玉兰，
 title: "玉兰扇心",
 cat: "portrait", catName: "人物系列",
 desc: "团扇上画着玉兰，\n鬓边也簪着玉兰，\n她站在棂窗前，\n像把一整个春天别在了身上。\n云肩上的龙探出头来，\n先替她看了一眼来人。\n你们说，她手里这柄扇，\n是扇风的，还是扇心的？",
-post: "https://x.com/sandmrk/status/2121088602256093209"
+post: "https://x.com/sandmrk/status/2121088602256093209",
+topic: "国风古装"
 },
 {
 src: "img/2121080580658118784-1.jpg",
@@ -1279,7 +1339,8 @@ alts: ["宋式房间的清晨，绿褙子赭裙女子斜倚木床，枕着青瓷
 title: "宋人清晨",
 cat: "portrait", catName: "人物系列",
 desc: "晨光爬上竹帘，\n一寸一寸，\n把影子筛在褙子上。\n她枕着青瓷枕，\n举一本包背装的书，\n看两行，困三行。\n墙上三轴画不出声，\n窗台的菖蒲陪她一起晒太阳。\n宋人的清晨不赶时间，\n你们说，她这份懒，\n是不是也是一种修行？",
-post: "https://x.com/sandmrk/status/2121080580658118784"
+post: "https://x.com/sandmrk/status/2121080580658118784",
+topic: "国风古装"
 },
 {
 src: "img/2121070984363196419-1.jpg",
@@ -1290,7 +1351,8 @@ alts: ["俯视镜头下，粉衣古装女子仰躺在密密层层的粉色牡丹
 title: "花海初醒",
 cat: "portrait", catName: "人物系列",
 desc: "花还没醒透，\n她先醒了。\n一只手托着腮，\n一只手把牡丹举到脸边，\n眼睛直直看过来，\n像在问你，\n花好看，还是人好看。\n这问题其实不用答，\n她眼里那点光，\n早就替你说了。\n你们被她这么看着，\n是先心动，还是先脸红？",
-post: "https://x.com/sandmrk/status/2121070984363196419"
+post: "https://x.com/sandmrk/status/2121070984363196419",
+topic: "国风古装"
 },
 {
 src: "img/2121056985433141324-1.jpg",
@@ -1301,7 +1363,8 @@ alts: ["新艺术风装饰海报：深青底圆形光环前，黑衣古装女子
 title: "紫藤蝶梦",
 cat: "portrait", catName: "人物系列",
 desc: "她闭着眼，\n不看这满园的热闹。\n步摇的金链垂在鬓边，\n轻轻地晃，\n像一句没说出口的话。\n指尖停着一只琥珀蝶，\n翅膀透着光，\n是这幅画里唯一的火。\n紫藤垂下来，牡丹开到黑里，\n她站在花影中间，\n倒比花还安静。\n你们说，她闭着眼，是在等蝶飞，还是在等梦醒？",
-post: "https://x.com/sandmrk/status/2121056985433141324"
+post: "https://x.com/sandmrk/status/2121056985433141324",
+topic: "国风古装"
 },
 {
 src: "img/2120887950548348945-1.jpg",
@@ -1312,7 +1375,8 @@ alts: ["汴京夜市灯笼光里，宋风素衣女子在人声中回头望向镜
 title: "汴京夜市",
 cat: "portrait", catName: "人物系列",
 desc: "汴京的夜市才刚热闹起来，\n风先到了，\n把她的发吹乱，\n也把她的心事吹到脸上。\n她在人声里回了一下头，\n灯笼的光落在肩上，\n袖子还是素的，\n眼神却藏不住那一点倦。\n你们说，她回头的那一眼，是在找人，还是在躲人？",
-post: "https://x.com/sandmrk/status/2120887950548348945"
+post: "https://x.com/sandmrk/status/2120887950548348945",
+topic: "国风古装"
 },
 {
 src: "img/2120863307204845915-1.jpg",
@@ -1321,7 +1385,8 @@ alt: "月夜牡丹园里，唐风女子凭栏侧立、抬头仰望夜空中的�
 title: "月下牡丹",
 cat: "portrait", catName: "人物系列",
 desc: "纱分两路飘走，\n她站在中间，\n哪一路都不追。\n只抬头看那一小轮月，\n看它慢慢，\n爬上发间的牡丹。\n要是风再大一点，\n你们猜，她会先抓住纱，还是先抓住月光？",
-post: "https://x.com/sandmrk/status/2120863307204845915"
+post: "https://x.com/sandmrk/status/2120863307204845915",
+topic: "唐风"
 },
 {
 src: "img/2120678369474040310-1.jpg",
@@ -1332,7 +1397,8 @@ alts: ["暗色珠帘背景前，敦煌飞天仙子自虚空中向镜头俯冲飞
 title: "飞向你的仙子",
 cat: "portrait", catName: "人物系列",
 desc: "她从虚空中向你飞来，\n\n右手伸向镜头，\n手指修长展开。\n朦胧眼重度半阖，\n眼神迷离望向镜头。\n\n粉色长袍向下垂落，\n绿色丝纱逆重力螺旋。\n那一刻，\n她像从天上飞向你的仙子。",
-post: "https://x.com/sandmrk/status/2120678369474040310"
+post: "https://x.com/sandmrk/status/2120678369474040310",
+topic: "唐风"
 },
 {
 src: "img/2120550490132079102-1.jpg",
@@ -1343,7 +1409,8 @@ alts: ["暖金蒸汽里，唐风女子半身浸在石砌温泉池中，一肘撑
 title: "温泉",
 cat: "portrait", catName: "人物系列",
 desc: "泡个温泉再睡嚒\n\n想不想下来？",
-post: "https://x.com/sandmrk/status/2120550490132079102"
+post: "https://x.com/sandmrk/status/2120550490132079102",
+topic: "水景"
 },
 {
 src: "img/2120539735211065798-1.jpg",
@@ -1354,7 +1421,8 @@ alts: ["粉金牡丹花冠压满头顶，唐风新娘妆女子一手托腮望向
 title: "牡丹花冠",
 cat: "portrait", catName: "人物系列",
 desc: "牡丹花冠压满头，\n她低眉沉思。\n\n乌黑长发微卷，\n红色花钿点在额间，\n藤蔓绘在脸颊。\n\n朱唇紧闭，\n朦胧眼望向远方。\n阳光透过树叶，\n在她脸上投下斑驳光影。\n\n那一刻，\n她是花神，也是新娘。",
-post: "https://x.com/sandmrk/status/2120539735211065798"
+post: "https://x.com/sandmrk/status/2120539735211065798",
+topic: "唐风"
 },
 {
 src: "img/2120179859364433974-1.jpg",
@@ -1365,7 +1433,8 @@ alts: ["烛光闺房里，唐风女子侧卧在深酒红锦被上，奶白寝衣
 title: "早些安歇",
 cat: "portrait", catName: "人物系列",
 desc: "公子~\n乏了没。。。？\n早些安歇吧。。\n烛光摇曳，\n她侧卧在锦被上，\n一手撑床，\n一手轻抚锁骨，\n发丝散落，\n朦胧眼望向镜头，\n夜深了，\n该安歇了。",
-post: "https://x.com/sandmrk/status/2120179859364433974"
+post: "https://x.com/sandmrk/status/2120179859364433974",
+topic: "唐风"
 },
 {
 src: "img/2120175578355748919-1.jpg",
@@ -1376,7 +1445,8 @@ alts: ["烛光闺房里，唐风女子坐在床沿，奶白寝衣滑落双肩、
 title: "烛光初眠",
 cat: "portrait", catName: "人物系列",
 desc: "我宣布!\nGPT已死!\nGROK当立！\n烛光暖了闺房，\n她坐在床沿，\n轻纱滑落肩头，\n发髻半散，\n困意与媚意之间，\n夜正长。",
-post: "https://x.com/sandmrk/status/2120175578355748919"
+post: "https://x.com/sandmrk/status/2120175578355748919",
+topic: "唐风"
 },
 {
 src: "img/2119230763615052182-1.jpg",
@@ -1387,7 +1457,8 @@ alts: ["晨光从右侧窗户涌入，唐风女子双手高举轻抚长发，象
 title: "晨光轻纱",
 cat: "portrait", catName: "人物系列",
 desc: "早安啊！\n晨光从右侧窗户涌入，\n她双手高举，轻抚长发。\n轻纱襦裙几乎透明，\n缠枝莲纹若隐若现。\n朦胧眼直视镜头，\n眼神含情脉脉。\n侧逆光勾勒发丝轮廓，\n空气中微尘在光里飘浮。\n她微微前倾，身体扭出S曲线，\n胸部挺出，臀部自然外扩。\n那一刻，\n时间好像停住了。",
-post: "https://x.com/sandmrk/status/2119230763615052182"
+post: "https://x.com/sandmrk/status/2119230763615052182",
+topic: "唐风"
 },
 {
 src: "img/2119066023685210134-1.jpg",
@@ -1398,7 +1469,8 @@ alts: ["烛光卧房里，象牙白轻绡纱衣女子倚靠雕花木床的锦缎
 title: "轻绡倚榻",
 cat: "portrait", catName: "人物系列",
 desc: "还得是grok啊！\ngpt死活都不给我生成，\n和要它命似的！",
-post: "https://x.com/sandmrk/status/2119066023685210134"
+post: "https://x.com/sandmrk/status/2119066023685210134",
+topic: "国风古装"
 },
 {
 src: "img/2119017527598784846-1.jpg",
@@ -1409,7 +1481,8 @@ alts: ["暮色雾霭中，暗红低领襦裙、墨绿长裙的唐风女子立于
 title: "彼岸花开",
 cat: "portrait", catName: "人物系列",
 desc: "喜欢哪一张？\n彼岸花开开彼岸，\n她站在花丛深处。\n暗红襦裙低领微敞，\n露出纤细的脖颈和锁骨。\n手托曼珠沙华轻掩红唇，\n狐媚眼半阖，\n目光从睫毛下向上勾人。\n她回眸望向镜头，\n嘴角微启，似笑非笑。\n花瓣在风中飘落，\n远处亭台隐在雾里。\n花叶不相见，\n生生世世错。\n她等你，赴一场幽冥之约。",
-post: "https://x.com/sandmrk/status/2119017527598784846"
+post: "https://x.com/sandmrk/status/2119017527598784846",
+topic: "唐风"
 },
 {
 src: "img/2116074225983475763-1.jpg",
@@ -1420,7 +1493,8 @@ alts: ["唐风华服女子凭栏托腮回望镜头，巨型金丝点翠凤凰冠
 title: "唐风女神回眸",
 cat: "portrait", catName: "人物系列",
 desc: "陛下，哀家有点无聊呢\n树叶间漏下的阳光，\n在她脸上画出明暗的地图。\n金箔般的薄纱上，\n光影如碎银流淌。\n她回过头来，步摇轻晃，\n珠串流苏还在颤动。",
-post: "https://x.com/sandmrk/status/2116074225983475763"
+post: "https://x.com/sandmrk/status/2116074225983475763",
+topic: "唐风"
 },
 {
 src: "img/2113504314559959106-1.jpg",
@@ -1429,7 +1503,8 @@ alt: "宋代工笔画风的紫牡丹花妖半身像：高盘发插紫牡丹花�
 title: "花妖·葛巾",
 cat: "portrait", catName: "人物系列",
 desc: "这幅作品用宋代工笔画质感与超现实植物生长，\n创造了一位“人花共生”的紫牡丹花精。\n深紫色真丝薄纱层叠的宋代褙子上，\n紫牡丹从衣襟处绽放，\n花瓣沿手臂蔓延，枝叶从腰侧伸展。\n半透明的花瓣翅膀从背部延伸，\n手指末端化为花蕊。\n温柔妖异，眉眼柔和，\n瞳孔中有紫色光点闪烁。",
-post: "https://x.com/sandmrk/status/2113504314559959106"
+post: "https://x.com/sandmrk/status/2113504314559959106",
+topic: "国风古装"
 },
 {
 src: "img/2118752886238945299-1.jpg",
@@ -1438,7 +1513,8 @@ alt: "唐代宫廷浴殿里，浴后宫妃身披湿透的象牙白金绣薄纱�
 title: "浴后安睡",
 cat: "portrait", catName: "人物系列",
 desc: "gemini在悄悄的变强大",
-post: "https://x.com/sandmrk/status/2118752886238945299"
+post: "https://x.com/sandmrk/status/2118752886238945299",
+topic: "唐风"
 },
 {
 src: "img/2118751648407552380-1.jpg",
@@ -1447,7 +1523,8 @@ alt: "象牙白齐胸襦裙唐代女子背对镜头垂眸回首，高髻插象�
 title: "象牙襦裙",
 cat: "portrait", catName: "人物系列",
 desc: "提示词有三部分。",
-post: "https://x.com/sandmrk/status/2118751648407552380"
+post: "https://x.com/sandmrk/status/2118751648407552380",
+topic: "唐风"
 },
 {
 src: "img/2118739696780218747-1.jpg",
@@ -1458,7 +1535,8 @@ alts: ["象牙白齐胸襦裙唐代女子背对镜头垂眸回首，高髻插象
 title: "四版定稿",
 cat: "portrait", catName: "人物系列",
 desc: "模型笨了没事\n审美靠提示词咱也能拉回来！\n第一版，第二版，第三版，第四版定稿\n#GPTImage26降智",
-post: "https://x.com/sandmrk/status/2118739696780218747"
+post: "https://x.com/sandmrk/status/2118739696780218747",
+topic: "唐风"
 },
 {
 src: "img/2118718202226319515-1.jpg",
@@ -1469,7 +1547,8 @@ alts: ["月白褙子绣淡粉桃花纹的年轻女子半身近景，四分之三
 title: "月白桃花",
 cat: "portrait", catName: "人物系列",
 desc: "月白褙子绣着桃花纹，\n她四分之三侧面望向你。\n伦勃朗光从45度侧方照射，\n面部形成三角光斑。\n冷蓝阴影笼罩背景，\n远处透出一抹暖光。\n桃花眼清澈天真，\n弯月眉甜美亲和。\n她在等谁？\n\n慢慢调教GPT2.6",
-post: "https://x.com/sandmrk/status/2118718202226319515"
+post: "https://x.com/sandmrk/status/2118718202226319515",
+topic: "国风古装"
 },
 {
 src: "img/2118639078954656096-1.jpg",
@@ -1480,7 +1559,8 @@ alts: ["唐代花神近景特写：乌黑高髻插满粉红牡丹与金簪步摇
 title: "唐代花神",
 cat: "portrait", catName: "人物系列",
 desc: "最近GPT image降智了吧？人物已经没法符合我的审美了。左图 gpt-image-2.6-sunburst，右图 gpt-image-2.5-sunburst；同一提示词，两代模型并排对照。",
-post: "https://x.com/sandmrk/status/2118639078954656096"
+post: "https://x.com/sandmrk/status/2118639078954656096",
+topic: "唐风"
 },
 {
 src: "img/2118582248203333742-1.jpg",
@@ -1491,7 +1571,8 @@ alts: ["雾气弥漫的青绿山林里，牡丹刺绣露肩汉服女子过肩回
 title: "雾林回眸",
 cat: "portrait", catName: "人物系列",
 desc: "喜欢哪个呢？评论区告诉我（同一提示词三图并排）。",
-post: "https://x.com/sandmrk/status/2118582248203333742"
+post: "https://x.com/sandmrk/status/2118582248203333742",
+topic: "国风古装"
 },
 {
 src: "img/2118513124617888046-1.jpg",
@@ -1500,7 +1581,8 @@ alt: "唐代市井清晨，月白棉麻襦衣、淡青裙的年轻女子坐在�
 title: "出摊",
 cat: "portrait", catName: "人物系列",
 desc: "出摊啦出摊啦，有钱的吃笼包子，没钱的喝口热茶，都来都来啊！",
-post: "https://x.com/sandmrk/status/2118513124617888046"
+post: "https://x.com/sandmrk/status/2118513124617888046",
+topic: "唐风"
 },
 {
 src: "img/2118316439145009228-1.jpg",
@@ -1509,7 +1591,8 @@ alt: "四格治愈漫画：流浪黑猫 Pachuco 走进墨西哥玉米饼小店�
 title: "流浪黑猫 Pachuco",
 cat: "portrait", catName: "人物系列",
 desc: "你的故事很温暖，配个图吧——为 @zhi_ning12 的小故事画的四格治愈漫画：流浪黑猫 Pachuco 走进玉米饼小店，成了店里的“合伙人”。",
-post: "https://x.com/sandmrk/status/2118316439145009228"
+post: "https://x.com/sandmrk/status/2118316439145009228",
+topic: "其他"
 },
 {
 src: "img/2118282233467572609-1.jpg",
@@ -1520,7 +1603,8 @@ alts: ["朱红纱质襦裙女子坐于唐代马车内托腮回眸，高髻金步
 title: "马车回眸",
 cat: "portrait", catName: "人物系列",
 desc: "马车在走，她掀帘回头看。心形脸，桃花眼，眼角一颗泪痣。朱红纱裙轻薄，露出锁骨线条。夕阳照进车窗，她在看谁？",
-post: "https://x.com/sandmrk/status/2118282233467572609"
+post: "https://x.com/sandmrk/status/2118282233467572609",
+topic: "唐风"
 },
 {
 src: "img/2118269430014599535-1.jpg",
@@ -1531,7 +1615,8 @@ alts: ["月白纱质褙子女子月夜侧坐湖边岩石，双腿垂入浅水，
 title: "月夜湖畔",
 cat: "portrait", catName: "人物系列",
 desc: "继续来对比哦——左图 gpt-image-2.6-sunburst，右图 gpt-image-2.5-sunburst；同一提示词，两代模型并排对照。",
-post: "https://x.com/sandmrk/status/2118269430014599535"
+post: "https://x.com/sandmrk/status/2118269430014599535",
+topic: "国风古装"
 },
 {
 src: "img/2118244028374507648-1.jpg",
@@ -1540,7 +1625,8 @@ alt: "唐代仕女奶油白牡丹刺绣华服高髻簪花步摇坐于木椅，�
 title: "闺阁晨妆",
 cat: "portrait", catName: "人物系列",
 desc: "她坐在闺阁的木椅上，晨光从左后方斜射进来。鹅蛋脸，柳叶眉，杏仁眼尾微微上扬。右脸颊一颗小痣，像是前世留下的印记。乌黑高髻配半披长发，牡丹簪花垂着珍珠步摇。她穿着奶油象牙白的华服，上面绣满大型牡丹。金色阳光穿过雕花窗，照亮她的发丝和衣料。半透明的薄纱被光穿透，大量金色高光在丝绸间闪烁。她安静地看着你，眼神温柔，带着清冷贵气。像高预算古装电影里，女主的定妆照。她在想什么？是今天的诗会，还是昨晚的梦？",
-post: "https://x.com/sandmrk/status/2118244028374507648"
+post: "https://x.com/sandmrk/status/2118244028374507648",
+topic: "唐风"
 },
 {
 src: "img/2118159350397304848-1.jpg",
@@ -1549,7 +1635,8 @@ alt: "月白纱质褙子女子闺房晨起跪姿前倾双手撑床，晨光背�
 title: "闺房晨起",
 cat: "portrait", catName: "人物系列",
 desc: "这样的风格应该没人喜欢吧？恩，提示词呢？有人要吗？",
-post: "https://x.com/sandmrk/status/2118159350397304848"
+post: "https://x.com/sandmrk/status/2118159350397304848",
+topic: "国风古装"
 },
 {
 src: "img/2118146934636699931-1.jpg",
@@ -1560,7 +1647,8 @@ alts: ["月白褙子女子深夜书斋托腮翻书，油灯微明，窗外夜雨
 title: "深夜书斋倦读",
 cat: "portrait", catName: "人物系列",
 desc: "夜深了，雨还在下。她坐在书案前，月白色褙子上绣着梅兰竹菊。一手翻书，一手托腮，眼神专注而略带倦意。油灯微明，照亮她的面容和书卷。窗外雨滴打在窗棂上，竹影摇曳。她在读什么？是《诗经》还是《楚辞》？为什么这么晚还不睡？也许她在等一个人，也许她在等一个答案。烛光温暖，夜色清冷。她就这样静静地坐着，像一幅宋代的画。",
-post: "https://x.com/sandmrk/status/2118146934636699931"
+post: "https://x.com/sandmrk/status/2118146934636699931",
+topic: "国风古装"
 },
 {
 src: "img/2117699834685632652-1.jpg",
@@ -1569,7 +1657,8 @@ alt: "秦朝皇帝十二旒冕冠玄黑红金龙袍侧身立于高台，远眺�
 title: "高台之上",
 cat: "portrait", catName: "人物系列",
 desc: "他站在高台之上，俯瞰万里江山。十二旒冕冠垂在眼前，玄黑色的龙袍绣满十二章纹。腰间的玉佩轻轻晃动，太阿宝剑寒光闪烁。远处是长城蜿蜒，群山苍茫。他统一了六国，书同文，车同轨。风从东方吹来，带着海的味道。你觉得他在想什么？是千秋万代，还是长生不老？",
-post: "https://x.com/sandmrk/status/2117699834685632652"
+post: "https://x.com/sandmrk/status/2117699834685632652",
+topic: "国风古装"
 },
 {
 src: "img/2117664854194753623-1.jpg",
@@ -1578,7 +1667,8 @@ alt: "黑色短发白衣女子藏身白色百合花丛中直视镜头，阳光�
 title: "百合花后",
 cat: "portrait", catName: "人物系列",
 desc: "她躲在百合花后面，只露出一双眼睛。阳光穿透花瓣，边缘在发光。几片白色落在她肩上，像夏天的雪。黑色短发，白色棉衫，整个世界都是白的。你觉得她在看什么？是花，还是花外面的世界？",
-post: "https://x.com/sandmrk/status/2117664854194753623"
+post: "https://x.com/sandmrk/status/2117664854194753623",
+topic: "现代都市"
 },
 {
 src: "img/2117610623328747832-1.jpg",
@@ -1589,7 +1679,8 @@ alts: ["紫色襦裙女子月夜庭院竹林边吹笛，金色步摇流苏垂肩
 title: "月夜庭院·笛声",
 cat: "portrait", catName: "人物系列",
 desc: "月夜，庭院，笛声起。她站在竹林边，紫色襦裙层叠如云，金色步摇轻轻晃动。笛声悠扬，像月光一样流淌。两图为同提示词的两版。",
-post: "https://x.com/sandmrk/status/2117610623328747832"
+post: "https://x.com/sandmrk/status/2117610623328747832",
+topic: "唐风"
 },
 {
 src: "img/2117514917867847808-1.jpg",
@@ -1600,7 +1691,8 @@ alts: ["水墨大写意云雾缭绕的山峦，一位小小的人影独行其间
 title: "黑白星期二·巨鲲朱帆",
 cat: "portrait", catName: "人物系列",
 desc: "黑白星期二接力。庄子梦境中的巨鲲越过云海，一叶朱帆与它相逢。第二张让模型发挥跑题了，多了个颜色。提示词源自 @LiuLoky50572 的接力提示词。",
-post: "https://x.com/sandmrk/status/2117514917867847808"
+post: "https://x.com/sandmrk/status/2117514917867847808",
+topic: "其他"
 },
 {
 src: "img/2117487244512743564-1.jpg",
@@ -1611,7 +1703,8 @@ alts: ["唐朝女子绯红金纹长裙回头倚在长安夜市酒吧台前，霓
 title: "长安夜",
 cat: "portrait", catName: "人物系列",
 desc: "长安的夜，葡萄美酒夜光杯。她回过头，花钿闪着粉红色的光，红裙上的云纹在流动，像数据，像星河。三图为同提示词的三版。",
-post: "https://x.com/sandmrk/status/2117487244512743564"
+post: "https://x.com/sandmrk/status/2117487244512743564",
+topic: "唐风"
 },
 {
 src: "img/2117182677602455560-1.jpg",
@@ -1622,7 +1715,8 @@ alts: ["三星堆青铜神树祭祀场景，巨树枝头立神鸟，祭司举牌
 title: "三星堆·拜青铜",
 cat: "portrait", catName: "人物系列",
 desc: "三星堆接力。谁也不知道那时候到底发生了什么，我们只能尽力还原。提示词源自 @FromSummerF 的《拜青铜》。三图为同提示词的三版。",
-post: "https://x.com/sandmrk/status/2117182677602455560"
+post: "https://x.com/sandmrk/status/2117182677602455560",
+topic: "其他"
 },
 {
 src: "img/2117172180307894415-1.jpg",
@@ -1631,7 +1725,8 @@ alt: "黑色建盏茶杯置于木桌，杯中热气升起化作一片茶叶形�
 title: "建盏·茶魂",
 cat: "portrait", catName: "人物系列",
 desc: "热气从杯口升起，慢慢长出一片叶子的形状。不是真的叶子，是茶的魂。一千年前的早晨，也有人这样看着。",
-post: "https://x.com/sandmrk/status/2117172180307894415"
+post: "https://x.com/sandmrk/status/2117172180307894415",
+topic: "其他"
 },
 {
 src: "img/2116977072346452456-1.jpg",
@@ -1640,7 +1735,8 @@ alt: "青铜机关人偶少女站在古代工坊中央，工匠们围观，木�
 title: "机关人偶",
 cat: "portrait", catName: "人物系列",
 desc: "这么好的机关人偶，得拿出来一起欣赏。修复好的机械少女站在工坊中央，栩栩如生，充满活力。",
-post: "https://x.com/sandmrk/status/2116977072346452456"
+post: "https://x.com/sandmrk/status/2116977072346452456",
+topic: "机器人与机甲"
 },
 {
 src: "img/2116949138533212460-1.jpg",
@@ -1651,7 +1747,8 @@ alts: ["饕餮纹青铜甲胄女战神全身像，右手持发光轩辕剑，左
 title: "九天玄女",
 cat: "portrait", catName: "人物系列",
 desc: "三千年前的青铜器上，她就是这样站着的。饕餮纹的甲胄泛着铜绿，轩辕剑的铭文还在发光——她不是天使，是比天使更古老的存在，九天玄女，黄帝身边的战争女神。三图为同提示词的三版。",
-post: "https://x.com/sandmrk/status/2116949138533212460"
+post: "https://x.com/sandmrk/status/2116949138533212460",
+topic: "幻想神话"
 },
 {
 src: "img/2116768142634750036-1.jpg",
@@ -1660,7 +1757,8 @@ alt: "长安夜市街道向天空折叠成俯视街区，戴狐仙面具的行�
 title: "折叠长安·万圣夜",
 cat: "portrait", catName: "人物系列",
 desc: "昨夜的长安万分繁华。长安的街，在万圣节这晚，向天空折叠上去。坊墙边的南瓜灯亮着，戴狐仙面具的行人提着烛笼，抬头望向那条通往天际的路。湿润的青石板反射着橙色的光和紫色的雾。提示词为豆老师 @nima2qisi2 公开分享的 VERTICAL WORLD 连续空间折叠工作流。",
-post: "https://x.com/sandmrk/status/2116768142634750036"
+post: "https://x.com/sandmrk/status/2116768142634750036",
+topic: "唐风"
 },
 {
 src: "img/2116481927712813200-1.jpg",
@@ -1671,7 +1769,8 @@ alts: ["巫女白衣绯袴提灯笼背影立于石参道，巨大鸟居隐没夜
 title: "深夜的神社",
 cat: "portrait", catName: "人物系列",
 desc: "深夜的神社，雾气像白色的河流漫过石径。她提着灯笼独行，白衣在月光下泛着幽光。巨大的鸟居隐没在雾中，那是通往另一个世界的门。两图为同提示词的两版。",
-post: "https://x.com/sandmrk/status/2116481927712813200"
+post: "https://x.com/sandmrk/status/2116481927712813200",
+topic: "其他"
 },
 {
 src: "img/2116476272415051980-1.jpg",
@@ -1682,7 +1781,8 @@ alts: ["墨家女偃师素衣麻布腰悬工具手持扳手，仰望身后巨型
 title: "墨家女偃师",
 cat: "portrait", catName: "人物系列",
 desc: "墨家机关阁里，女偃师仰望自己的杰作。青铜氧化成绿，朱红漆面斑驳，齿轮咬合无声。她满手铜粉，目光沉静——这是她一生的心血。两图为同提示词的两版。",
-post: "https://x.com/sandmrk/status/2116476272415051980"
+post: "https://x.com/sandmrk/status/2116476272415051980",
+topic: "国风古装"
 },
 {
 src: "img/2116433262830829806-1.jpg",
@@ -1693,7 +1793,8 @@ alts: ["唐朝仕女绯红金纹汉服手托南瓜灯，身旁波斯商人持莲
 title: "长安西市·万圣夜",
 cat: "portrait", catName: "人物系列",
 desc: "长安西市的万圣夜，胡汉同欢。唐人仕女手提南瓜灯，波斯商人笑戴鬼面具。红灯笼与鬼火交织，这是大唐的包容与浪漫。两图为同提示词的两版。",
-post: "https://x.com/sandmrk/status/2116433262830829806"
+post: "https://x.com/sandmrk/status/2116433262830829806",
+topic: "唐风"
 },
 {
 src: "img/2116099563996283287-1.jpg",
@@ -1702,7 +1803,8 @@ alt: "蒙面女战士跪坐姿态，金蓝巴洛克铠甲，肩甲金色数字7�
 title: "巴洛克赛博朋克·VII·其二",
 cat: "portrait", catName: "人物系列",
 desc: "大家喜欢哪个呢？",
-post: "https://x.com/sandmrk/status/2116099563996283287"
+post: "https://x.com/sandmrk/status/2116099563996283287",
+topic: "机器人与机甲"
 },
 {
 src: "img/2116095000652267978-1.jpg",
@@ -1713,7 +1815,8 @@ alts: ["蒙面女战士蹲姿，金蓝巴洛克铠甲，肩甲金色数字7，�
 title: "巴洛克赛博朋克·VII",
 cat: "portrait", catName: "人物系列",
 desc: "谢谢老师的提示词，效果真是绝了\n@liluocheng13",
-post: "https://x.com/sandmrk/status/2116095000652267978"
+post: "https://x.com/sandmrk/status/2116095000652267978",
+topic: "机器人与机甲"
 },
 {
 src: "img/2115990684754944342-1.jpg",
@@ -1724,7 +1827,8 @@ alts: ["宋代万圣节黑发女子，宽檐巫女帽缀南瓜与枫叶，黑底
 title: "宋代万圣节",
 cat: "portrait", catName: "人物系列",
 desc: "万圣节了！\n你们喜欢中国鬼还是二次元鬼啊？\n\n宋代万圣节，她立于南瓜灯间，黑色褙子绣金纹，橙边飘逸。\n宽檐巫女帽缀着玉饰与枫叶，南瓜手袋垂于腰侧。\n\n她眼神温柔而俏皮，指尖轻触脸颊，黑发垂落肩头。\n烛光从下方照亮面容，金色夕阳勾勒轮廓。\n\n那一刻的东方万圣节，是宋代美学与异域节庆的奇妙融合。\n\n试着改一个词：把\"黑色褙子\"换成\"深红褙子\"，画面就从神秘变成热烈——你更喜欢哪个版本？",
-post: "https://x.com/sandmrk/status/2115990684754944342"
+post: "https://x.com/sandmrk/status/2115990684754944342",
+topic: "国风古装"
 },
 {
 src: "img/2115769685870522722-1.jpg",
@@ -1735,7 +1839,8 @@ alts: ["三星堆纵目青铜冠女神半身特写，青铜金箔冠，彝族祭
 title: "三星堆女神·圣火",
 cat: "portrait", catName: "人物系列",
 desc: "三星堆应该还是国内模型比较好啊。\n\n她头戴三星堆纵目青铜冠，金箔纹饰在火光中闪烁。\n彝族祭祀服配青铜肩甲，琥珀珠串垂落胸前。\n\n神圣火焰在右侧跳跃，火星如星辰飘浮。\n深棕眼眸凝视镜头，自信而神秘。\n\n那一刻的庄严与华美，是古蜀文明与彝族传统的永恒对话。\n\n试着改一个词：把\"青铜冠\"换成\"玉冠\"，画面就从庄严变成温润——你更喜欢哪个版本？",
-post: "https://x.com/sandmrk/status/2115769685870522722"
+post: "https://x.com/sandmrk/status/2115769685870522722",
+topic: "幻想神话"
 },
 {
 src: "img/2115763354056995014-1.jpg",
@@ -1746,7 +1851,8 @@ alts: ["明代贵妇端坐漆案前，黑底银花织锦对襟袄，层叠珍珠
 title: "明代贵妇·茶盏",
 cat: "portrait", catName: "人物系列",
 desc: "她端坐于漆案前，织锦对襟袄勾勒出优雅轮廓。\n珍珠璎珞层叠，金步摇轻颤，朱唇微启凝视镜头。\n\n白瓷茶盏氤氲着热气，绣花团扇半遮漆器妆奁。\n柔和窗光洒落，丝绸泛着温润光泽。\n\n那一刻的从容与自信，是东方仕女的永恒优雅。\n\n试着改一个词：把\"织锦袄裙\"换成\"素雅襦裙\"，画面就从华贵变成清雅——你更喜欢哪个版本？",
-post: "https://x.com/sandmrk/status/2115763354056995014"
+post: "https://x.com/sandmrk/status/2115763354056995014",
+topic: "国风古装"
 },
 {
 src: "img/2115739253397446656-1.jpg",
@@ -1757,7 +1863,8 @@ alts: ["银白长发天使少女仰拍特写，戴金色发冠，白纱长裙与
 title: "圣洁天使·大圣上天·其二",
 cat: "portrait", catName: "人物系列",
 desc: "再来两张——大圣，我们一起上天庭吧！\n原来是这么回事，悟了！！\n感谢@Sirilee2026 的神级提示词！",
-post: "https://x.com/sandmrk/status/2115739253397446656"
+post: "https://x.com/sandmrk/status/2115739253397446656",
+topic: "幻想神话"
 },
 {
 src: "img/2115724728258445451-1.jpg",
@@ -1766,7 +1873,8 @@ alt: "圣洁天使·大圣上天：银白长发的天使少女悬于云端之上
 title: "圣洁天使·大圣上天",
 cat: "portrait", catName: "人物系列",
 desc: "大圣，我们一起上天庭吧！\n原来是这么回事，悟了！！\n感谢@Sirilee2026 的神级提示词！",
-post: "https://x.com/sandmrk/status/2115724728258445451"
+post: "https://x.com/sandmrk/status/2115724728258445451",
+topic: "幻想神话"
 },
 {
 src: "img/2115677856256721289-1.jpg",
@@ -1775,7 +1883,8 @@ alt: "镜中古都：古装女子侧脸极近特写，头部微仰望向高处�
 title: "镜中古都",
 cat: "portrait", catName: "人物系列",
 desc: "这样就好多啦。",
-post: "https://x.com/sandmrk/status/2115677856256721289"
+post: "https://x.com/sandmrk/status/2115677856256721289",
+topic: "国风古装"
 },
 {
 src: "img/2115669238770024662-1.jpg",
@@ -1784,7 +1893,8 @@ alt: "家妻·圆眼镜：戴细金属框圆眼镜的古装女子坐在窗前略
 title: "家妻·圆眼镜",
 cat: "portrait", catName: "人物系列",
 desc: "流量不济，家妻卖艺\n这样的喜欢吗？\n她坐在窗前，圆眼镜后的眼神温柔而宁静。\n白色褙子，玉佩轻垂，手指轻轻整理鬓边碎发。\n窗光洒落在她的脸上，嘴唇微启，带着一丝笑意。\n那一刻的居家与优雅，是古代家妻最美的模样。\n试着改一个词：把\"圆眼镜\"换成\"金丝眼镜\"，画面就从温婉变成知性——你更喜欢哪个版本？",
-post: "https://x.com/sandmrk/status/2115669238770024662"
+post: "https://x.com/sandmrk/status/2115669238770024662",
+topic: "国风古装"
 },
 {
 src: "img/2115643920197763548-1.jpg",
@@ -1793,7 +1903,8 @@ alt: "水墨红枫：水墨灰调的喀斯特湖面宽幅，左侧墨黑峭壁�
 title: "水墨红枫",
 cat: "portrait", catName: "人物系列",
 desc: "世界先褪成水墨，红才有了分量。\n一崖红枫烧在黑岩上，\n偏有一棵白花树站在旁边，不争不抢。\n船夫从画面右下角划过去，\n人只占一寸，山水占满幅，\n孤绝感就是这么来的。\n改一个词：红枫 → 粉白樱花，\n画面就从深秋换到早春，灰调不动。",
-post: "https://x.com/sandmrk/status/2115643920197763548"
+post: "https://x.com/sandmrk/status/2115643920197763548",
+topic: "其他"
 },
 {
 src: "img/2115442570277089484-1.jpg",
@@ -1802,7 +1913,8 @@ alt: "银甲女战士·龙魂：银甲女战士双手各持一柄直剑、身体
 title: "银甲女战士·龙魂",
 cat: "portrait", catName: "人物系列",
 desc: "子丹老师@liluocheng13 的图总是这么的有质感， 太棒了！",
-post: "https://x.com/sandmrk/status/2115442570277089484"
+post: "https://x.com/sandmrk/status/2115442570277089484",
+topic: "幻想神话"
 },
 {
 src: "img/2115435161659871469-1.jpg",
@@ -1811,7 +1923,8 @@ alt: "仙鹤祥云：编发少女侧身回眸，长黑发缀着珠链与红白�
 title: "仙鹤祥云",
 cat: "portrait", catName: "人物系列",
 desc: "感谢@Sirilee2026 的提示词， 很还原呢！",
-post: "https://x.com/sandmrk/status/2115435161659871469"
+post: "https://x.com/sandmrk/status/2115435161659871469",
+topic: "国风古装"
 },
 {
 src: "img/2115350253025239181-1.jpg",
@@ -1822,7 +1935,8 @@ alts: ["狐仙傩面·万圣节之一：墨绿缎面金纹汉服女子坐在万�
 title: "狐仙傩面·万圣节",
 cat: "portrait", catName: "人物系列",
 desc: "万圣节要到了呢\n你们打算扮成什么鬼？",
-post: "https://x.com/sandmrk/status/2115350253025239181"
+post: "https://x.com/sandmrk/status/2115350253025239181",
+topic: "国风古装"
 },
 {
 src: "img/2115084601983197345-1.jpg",
@@ -1833,7 +1947,8 @@ alts: ["灵动的眼神之一：唐风宫装女子的面部极近特写，脸正
 title: "灵动的眼神",
 cat: "portrait", catName: "人物系列",
 desc: "这灵动的眼神 有没有让你动心呢？\n挖掘GPT image的极致人像。",
-post: "https://x.com/sandmrk/status/2115084601983197345"
+post: "https://x.com/sandmrk/status/2115084601983197345",
+topic: "唐风"
 },
 {
 src: "img/2115070376418181269-1.jpg",
@@ -1842,7 +1957,8 @@ alt: "青衣·水袖星河：京剧青衣女子身着深靛蓝墨黑戏服立于
 title: "青衣·水袖星河",
 cat: "portrait", catName: "人物系列",
 desc: "我的效果没这么炫酷，但也挺好啦。",
-post: "https://x.com/sandmrk/status/2115070376418181269"
+post: "https://x.com/sandmrk/status/2115070376418181269",
+topic: "国风古装"
 },
 {
 src: "img/2114910472525021408-1.jpg",
@@ -1853,7 +1969,8 @@ alts: ["瓷花园礼服之一：女子身着象牙白与青花蓝长礼服立于
 title: "瓷花园礼服",
 cat: "portrait", catName: "人物系列",
 desc: "好像没能做出瓷器的质感呢\n@antrospike 感谢提示词！",
-post: "https://x.com/sandmrk/status/2114910472525021408"
+post: "https://x.com/sandmrk/status/2114910472525021408",
+topic: "其他"
 },
 {
 src: "img/2114629552022696411-1.jpg",
@@ -1862,7 +1979,8 @@ alt: "唐妆心事：烛光下唐妆女子的面部特写，额间红色花钿�
 title: "唐妆心事",
 cat: "portrait", catName: "人物系列",
 desc: "有此等美人不能独享\n\n你们说，她是有什么心事？",
-post: "https://x.com/sandmrk/status/2114629552022696411"
+post: "https://x.com/sandmrk/status/2114629552022696411",
+topic: "唐风"
 },
 {
 src: "img/2114611803330388038-1.jpg",
@@ -1885,7 +2003,8 @@ desc: `不想上班啊！
 她没看镜头，眼神落在更远的地方，像在听一曲无声的调。
 
 试着改一个词：把"烛光"换成"月光"，画面就从温暖变成清冷——你更喜欢哪个版本？`,
-post: "https://x.com/sandmrk/status/2114611803330388038"
+post: "https://x.com/sandmrk/status/2114611803330388038",
+topic: "唐风"
 },
 {
 src: "img/2114583727145988420-1.jpg",
@@ -1894,7 +2013,8 @@ alt: "御风剑仙：蓝白古风少女双丸子头配双马尾，黑长发与�
 title: "御风剑仙",
 cat: "portrait", catName: "人物系列",
 desc: "我的有点营养不良啊\n@fufeng1688",
-post: "https://x.com/sandmrk/status/2114583727145988420"
+post: "https://x.com/sandmrk/status/2114583727145988420",
+topic: "国风古装"
 },
         {
           src: "img/2114407641648665004-1.jpg",
@@ -1905,7 +2025,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "绯衣倚手",
           cat: "portrait", catName: "人物系列",
           desc: "这样的有人喜欢吗？",
-          post: "https://x.com/sandmrk/status/2114407641648665004"
+          post: "https://x.com/sandmrk/status/2114407641648665004",
+          topic: "国风古装"
         },
         {
           src: "img/2114349684194152697-1.jpg",
@@ -1916,7 +2037,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "睫上春绽",
           cat: "portrait", catName: "人物系列",
           desc: "@antrospike 又是极佳的的作品提示词，感谢分享！",
-          post: "https://x.com/sandmrk/status/2114349684194152697"
+          post: "https://x.com/sandmrk/status/2114349684194152697",
+          topic: "其他"
         },
         {
           src: "img/2114327393703784873-1.jpg",
@@ -1925,7 +2047,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "撕破纸张·释放色彩",
           cat: "portrait", catName: "人物系列",
           desc: "@sabzar_Ai 感谢提示词，中西合璧又碰擦出灵感的火花了",
-          post: "https://x.com/sandmrk/status/2114327393703784873"
+          post: "https://x.com/sandmrk/status/2114327393703784873",
+          topic: "其他"
         },
         {
           src: "img/2114223044482965888-1.jpg",
@@ -1936,7 +2059,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "中国仙女",
           cat: "portrait", catName: "人物系列",
           desc: "参考 @antrospike 公开提示词做的中国仙女。",
-          post: "https://x.com/sandmrk/status/2114223044482965888"
+          post: "https://x.com/sandmrk/status/2114223044482965888",
+          topic: "国风古装"
         },
         {
           src: "img/2114172371766743382-1.jpg",
@@ -1945,7 +2069,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "唐朝万圣节",
           cat: "portrait", catName: "人物系列",
           desc: "同上万圣节化猫提示词的唐风变体，猫耳女巫立于灯火长安街头。",
-          post: "https://x.com/sandmrk/status/2114172371766743382"
+          post: "https://x.com/sandmrk/status/2114172371766743382",
+          topic: "唐风"
         },
         {
           src: "img/2114171368933851320-1.jpg",
@@ -1954,7 +2079,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "万圣节化猫",
           cat: "portrait", catName: "人物系列",
           desc: "万圣节猫女巫改图，提示词来源 @Ai_akamon 公开分享。",
-          post: "https://x.com/sandmrk/status/2114171368933851320"
+          post: "https://x.com/sandmrk/status/2114171368933851320",
+          topic: "唐风"
         },
         {
           src: "img/2114165043004948660-1.jpg",
@@ -1965,7 +2091,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "长安逛街",
           cat: "portrait", catName: "人物系列",
           desc: "唐朝长安坊市，绯红襦裙女子逛街端详绢花发簪。",
-          post: "https://x.com/sandmrk/status/2114165043004948660"
+          post: "https://x.com/sandmrk/status/2114165043004948660",
+          topic: "唐风"
         },
         {
           src: "img/2114157433891475736-1.jpg",
@@ -1976,7 +2103,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "做条鱼",
           cat: "portrait", catName: "人物系列",
           desc: "水下第一人称鱼眼视角，河岸石台上三位古风女子垂足入水。",
-          post: "https://x.com/sandmrk/status/2114157433891475736"
+          post: "https://x.com/sandmrk/status/2114157433891475736",
+          topic: "国风古装"
         },
         {
           src: "img/2113988033230119161-1.jpg",
@@ -1987,7 +2115,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "湖畔夏日",
           cat: "portrait", catName: "人物系列",
           desc: "夏日正午，古风女子沿湖畔小径漫步；仿 @Wookiee3958961 夏日湖畔风格。",
-          post: "https://x.com/sandmrk/status/2113988033230119161"
+          post: "https://x.com/sandmrk/status/2113988033230119161",
+          topic: "国风古装"
         },
         {
           src: "img/2113956849699754325-1.jpg",
@@ -1996,7 +2125,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "冰骨精灵",
           cat: "portrait", catName: "人物系列",
           desc: "国漫风格 CG 人像，冰骨精灵东方女性，半透明冰白纱衣下发光骨架清晰可见。",
-          post: "https://x.com/sandmrk/status/2113956849699754325"
+          post: "https://x.com/sandmrk/status/2113956849699754325",
+          topic: "幻想神话"
         },
         {
           src: "img/2113903484856910111-1.jpg",
@@ -2007,7 +2137,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "银甲女武士",
           cat: "portrait", catName: "人物系列",
           desc: "银甲白袍的东方女武士。墨黑色长发配金色发冠，白色缎面幻想礼服铠甲，蓬松白毛皮披肩，手握蓝色剑柄巨剑，四分之三侧面站姿。",
-          post: "https://x.com/sandmrk/status/2113903484856910111"
+          post: "https://x.com/sandmrk/status/2113903484856910111",
+          topic: "幻想神话"
         },
         {
           src: "img/2113815256355201423-1.jpg",
@@ -2018,7 +2149,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "花海古酿",
           cat: "portrait", catName: "人物系列",
           desc: "梅瓶负空间里的花海世界。古风仕女背剪影立于瓶中花海，瓶外深粉花丛；超现实花果酒广告，梦幻奢华。",
-          post: "https://x.com/sandmrk/status/2113815256355201423"
+          post: "https://x.com/sandmrk/status/2113815256355201423",
+          topic: "国风古装"
         },
         {
           src: "img/2113680453450551553-1.jpg",
@@ -2029,7 +2161,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "白金圣女",
           cat: "portrait", catName: "人物系列",
           desc: "白金配色的幻想圣女。国漫风格CG人像，白色缎面幻想礼服，金叶铠甲花丝胸衣配宝蓝丝带，铂金色长发，华丽白金冠冕头饰。",
-          post: "https://x.com/sandmrk/status/2113680453450551553"
+          post: "https://x.com/sandmrk/status/2113680453450551553",
+          topic: "幻想神话"
         },
         {
           src: "img/2113484356752908669-1.jpg",
@@ -2040,7 +2173,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "午后闻花",
           cat: "portrait", catName: "人物系列",
           desc: "三月午后的花园。她捧着牡丹芍药，花朵贴着鼻尖，眼睛半闭，像在闻一朵云；上下对折分割构图，上半人物、下半花朵特写。",
-          post: "https://x.com/sandmrk/status/2113484356752908669"
+          post: "https://x.com/sandmrk/status/2113484356752908669",
+          topic: "国风古装"
         },
         {
           src: "img/2113293579833704752-1.jpg",
@@ -2051,7 +2185,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "宋代仕女观猫图",
           cat: "portrait", catName: "人物系列",
           desc: "宋代仕女观猫图。三位仕女身着月白、淡青、浅粉交领襦裙，在庭院猫舍围观狸花猫、橘猫、白猫；竹影斑驳的午后，温馨诗意。",
-          post: "https://x.com/sandmrk/status/2113293579833704752"
+          post: "https://x.com/sandmrk/status/2113293579833704752",
+          topic: "国风古装"
         },
         {
           src: "img/2113244500646859081-1.jpg",
@@ -2060,7 +2195,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "余烬女王",
           cat: "portrait", catName: "人物系列",
           desc: "暗黑中的余烬女王。灰金色长发被风吹向后方，发丝边缘被深红轮廓光照亮；黑色旗袍改良礼服，深红银灰分裂色调；瞳孔中燃烧着余烬之火。",
-          post: "https://x.com/sandmrk/status/2113244500646859081"
+          post: "https://x.com/sandmrk/status/2113244500646859081",
+          topic: "旗袍民国"
         },
         {
           src: "img/2113209432473817127-1.jpg",
@@ -2071,7 +2207,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "金凤女神·引蝶",
           cat: "portrait", catName: "人物系列",
           desc: "表情不太满意，喜欢的拿去改吧——金凤女神引蝶至指尖。",
-          post: "https://x.com/sandmrk/status/2113209432473817127"
+          post: "https://x.com/sandmrk/status/2113209432473817127",
+          topic: "幻想神话"
         },
         {
           src: "img/2113109835617349830-1.jpg",
@@ -2082,7 +2219,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "黄金女武神·Grok 对比",
           cat: "portrait", catName: "人物系列",
           desc: "同提示词，Grok Imagine 的版本——看看人家 GPT！（2 图为 Grok Imagine 生成）",
-          post: "https://x.com/sandmrk/status/2113109835617349830"
+          post: "https://x.com/sandmrk/status/2113109835617349830",
+          topic: "幻想神话"
         },
         {
           src: "img/2113108047799501142-1.jpg",
@@ -2093,7 +2231,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "亡灵之战·终章",
           cat: "portrait", catName: "人物系列",
           desc: "亡灵之战·终章——最后的黄金武神族女战士。",
-          post: "https://x.com/sandmrk/status/2113108047799501142"
+          post: "https://x.com/sandmrk/status/2113108047799501142",
+          topic: "幻想神话"
         },
         {
           src: "img/2113104225823797267-1.jpg",
@@ -2102,7 +2241,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "黄金女武神·亡灵之战",
           cat: "portrait", catName: "人物系列",
           desc: "黄金女武神对抗亡灵大军的震撼瞬间。",
-          post: "https://x.com/sandmrk/status/2113104225823797267"
+          post: "https://x.com/sandmrk/status/2113104225823797267",
+          topic: "幻想神话"
         },
         {
           src: "img/2113094414205911145-1.jpg",
@@ -2113,7 +2253,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "回眸一眼",
           cat: "portrait", catName: "人物系列",
           desc: "感谢 @shimingjia89921 的提示词，真的很柔美。",
-          post: "https://x.com/sandmrk/status/2113094414205911145"
+          post: "https://x.com/sandmrk/status/2113094414205911145",
+          topic: "国风古装"
         },
         {
           src: "img/2112951798986117576-1.jpg",
@@ -2122,7 +2263,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "黄金女武士",
           cat: "portrait", catName: "人物系列",
           desc: "听说你们都喜欢我？黄金女武士，从熔金炉中苏醒。",
-          post: "https://x.com/sandmrk/status/2112951798986117576"
+          post: "https://x.com/sandmrk/status/2112951798986117576",
+          topic: "幻想神话"
         },
         {
           src: "img/2112929961564832027-1.jpg",
@@ -2131,7 +2273,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "80亿分之一的人生",
           cat: "portrait", catName: "人物系列",
           desc: "这是你想要的生活吗？GPT image 2.5。",
-          post: "https://x.com/sandmrk/status/2112929961564832027"
+          post: "https://x.com/sandmrk/status/2112929961564832027",
+          topic: "现代都市"
         },
         {
           src: "img/2112921918936699376-1.jpg",
@@ -2140,7 +2283,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "有求必应·黄金质感",
           cat: "portrait", catName: "人物系列",
           desc: "有求必应系列产品——黄金质感展示。",
-          post: "https://x.com/sandmrk/status/2112921918936699376"
+          post: "https://x.com/sandmrk/status/2112921918936699376",
+          topic: "其他"
         },
         {
           src: "img/2112821458926014794-1.jpg",
@@ -2151,7 +2295,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "紫衣少女撸猫·其二",
           cat: "portrait", catName: "人物系列",
           desc: "哪个更可爱呢？你们说——同系列露脸版。",
-          post: "https://x.com/sandmrk/status/2112821458926014794"
+          post: "https://x.com/sandmrk/status/2112821458926014794",
+          topic: "国风古装"
         },
         {
           src: "img/2112814242726617583-1.jpg",
@@ -2162,7 +2307,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "紫衣少女撸猫",
           cat: "portrait", catName: "人物系列",
           desc: "小猫这么可爱，为啥不关注呢？微距特写，紫衣古风少女撸猫。",
-          post: "https://x.com/sandmrk/status/2112814242726617583"
+          post: "https://x.com/sandmrk/status/2112814242726617583",
+          topic: "国风古装"
         },
         {
           src: "img/2112726303455781002-1.jpg",
@@ -2173,7 +2319,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "夏日苗族少女",
           cat: "portrait", catName: "人物系列",
           desc: "夏日苗族少女，来自 @Sirilee2026 的提示词。",
-          post: "https://x.com/sandmrk/status/2112726303455781002"
+          post: "https://x.com/sandmrk/status/2112726303455781002",
+          topic: "其他"
         },
         {
           src: "img/2112567931918024794-1.jpg",
@@ -2184,7 +2331,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "水中直闪·古风",
           cat: "portrait", catName: "人物系列",
           desc: "试用 @lishishen7i 的提示词做了一版古风的。提示词来源：@lishishen7i。",
-          post: "https://x.com/sandmrk/status/2112567931918024794"
+          post: "https://x.com/sandmrk/status/2112567931918024794",
+          topic: "水景"
         },
         {
           src: "img/2112541515323244943-1.jpg",
@@ -2195,7 +2343,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "汉服少女·万圣节",
           cat: "portrait", catName: "人物系列",
           desc: "古代也会过万圣节吧？汉服少女撞上南瓜灯与哥特古堡，中西合璧的一场万圣节。作者二创 Ai Akamon 老师的兔子公主万圣节提示词。",
-          post: "https://x.com/sandmrk/status/2112541515323244943"
+          post: "https://x.com/sandmrk/status/2112541515323244943",
+          topic: "国风古装"
         },
         {
           src: "img/2112536911504138435-1.jpg",
@@ -2206,7 +2355,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "李亚仙·云肩帔",
           cat: "portrait", catName: "人物系列",
           desc: "越剧《李娃传》李亚仙，云肩帔曳地、水袖轻挽。银发如雪，戏装如画。作者复刻刘大神的提示词。",
-          post: "https://x.com/sandmrk/status/2112536911504138435"
+          post: "https://x.com/sandmrk/status/2112536911504138435",
+          topic: "国风古装"
         },
         {
           src: "img/2112518062398390681-1.jpg",
@@ -2215,7 +2365,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "山海经异兽·白泽",
           cat: "portrait", catName: "人物系列",
           desc: "山海经异兽 × 古典绘画空间再生：白泽化作展厅里的大型实体艺术装置，书法题名、注音小字，东方美学的一场展览。作者试作深蓝老师的提示词，图中保留原作者水印。",
-          post: "https://x.com/sandmrk/status/2112518062398390681"
+          post: "https://x.com/sandmrk/status/2112518062398390681",
+          topic: "幻想神话"
         },
         {
           src: "img/2112387418255241474-1.jpg",
@@ -2226,7 +2377,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "无言的结局",
           cat: "portrait", catName: "人物系列",
           desc: "不是嚎啕大哭，是爱恨已尽、心碎无声。一滴泪滑落脸颊，幽蓝冷光里只剩无言的结局。",
-          post: "https://x.com/sandmrk/status/2112387418255241474"
+          post: "https://x.com/sandmrk/status/2112387418255241474",
+          topic: "国风古装"
         },
         {
           src: "img/2112375461879918890-1.jpg",
@@ -2237,7 +2389,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "噘嘴生气",
           cat: "portrait", catName: "人物系列",
           desc: "谁把她气哭了？噘嘴、蹙眉、双手抱胸——生气也要甜甜的，倔强里全是娇嗔。淡黄襦裙配暖金侧光，越生气越可爱。",
-          post: "https://x.com/sandmrk/status/2112375461879918890"
+          post: "https://x.com/sandmrk/status/2112375461879918890",
+          topic: "国风古装"
         },
         {
           src: "img/2112097321341128784-1.jpg",
@@ -2248,7 +2401,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "狐媚唐妆",
           cat: "portrait", catName: "人物系列",
           desc: "唐代妆容的狐媚眼女子头肩特写：半眯的眼、似笑非笑的唇、食指轻触下唇，慵懒又撩人。暖金光晕里的淡紫唐装，媚而不俗。",
-          post: "https://x.com/sandmrk/status/2112097321341128784"
+          post: "https://x.com/sandmrk/status/2112097321341128784",
+          topic: "唐风"
         },
         {
           src: "img/2112083128261214593-1.jpg",
@@ -2257,7 +2411,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "月下女神",
           cat: "portrait", catName: "人物系列",
           desc: "银白短发、星月装束的月下女神立于巨型新月光环前，纯白背景，高调明亮的影棚光，月白与深蓝星空交织，圣洁宁静。作者以 GPT 反推原图提示词复刻而成。",
-          post: "https://x.com/sandmrk/status/2112083128261214593"
+          post: "https://x.com/sandmrk/status/2112083128261214593",
+          topic: "幻想神话"
         },
         {
           src: "img/2112051566580842773-1.jpg",
@@ -2266,7 +2421,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "夜祭萨满",
           cat: "portrait", catName: "人物系列",
           desc: "夜祭仪式中的萨满祭司半身像，手持兽面面具半掩面容，仅露一眼一口；目光坚定不移，眉头微蹙、双唇紧抿，似与祖灵深深通灵。篝火暖金光自左下照亮面庞与丝绸，满月冷光自上勾勒发梢与肩线，冷暖双光源交织。",
-          post: "https://x.com/sandmrk/status/2112051566580842773"
+          post: "https://x.com/sandmrk/status/2112051566580842773",
+          topic: "其他"
         },
         {
           src: "img/2111718631130431706-1.jpg",
@@ -2277,7 +2433,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "液态琉璃镜",
           cat: "portrait", catName: "人物系列",
           desc: "用一面模糊的琉璃镜，创造关于自我凝视的私密瞬间。28 岁女子侧面站立，双手轻抬框住一面悬浮的圆形琉璃镜，镜面反射模糊，只能看到面容的柔和轮廓；表面平静沉思，内眉轻收、下唇轻咬、面颊泛起淡粉，藏不住动摇。液态琉璃曲线环绕成松散圆形框架，香槟金与珍珠白微妙过渡，背景为大光圈虚化的复古露台与梦幻散景。基于 @LiuLoky50572 提示词的创作。",
-          post: "https://x.com/sandmrk/status/2111718631130431706"
+          post: "https://x.com/sandmrk/status/2111718631130431706",
+          topic: "国风古装"
         },
         {
           src: "img/2111330806258082084-1.jpg",
@@ -2288,7 +2445,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "凤凰纸灯笼",
           cat: "portrait", catName: "人物系列",
           desc: "凤凰纸灯笼从天而降，白衣仙子抬手迎接。",
-          post: "https://x.com/sandmrk/status/2111330806258082084"
+          post: "https://x.com/sandmrk/status/2111330806258082084",
+          topic: "国风古装"
         },
         {
           src: "img/2111303965115883765-1.jpg",
@@ -2299,7 +2457,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "剪纸红",
           cat: "portrait", catName: "人物系列",
           desc: "今日风格·红，宏大剪纸屏风前的剪影。",
-          post: "https://x.com/sandmrk/status/2111303965115883765"
+          post: "https://x.com/sandmrk/status/2111303965115883765",
+          topic: "国风古装"
         },
         {
           src: "img/2111086469293232178-1.jpg",
@@ -2308,7 +2467,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "白马剑客四联·明霁",
           cat: "portrait", catName: "人物系列",
           desc: "上下 4 联图，白马剑客明霁版。",
-          post: "https://x.com/sandmrk/status/2111086469293232178"
+          post: "https://x.com/sandmrk/status/2111086469293232178",
+          topic: "国风古装"
         },
         {
           src: "img/2111059066252353949-1.jpg",
@@ -2317,7 +2477,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "独坐幽篁",
           cat: "portrait", catName: "人物系列",
           desc: "王维诗意东方禅意海报，独坐幽篁抚琴望月。",
-          post: "https://x.com/sandmrk/status/2111059066252353949"
+          post: "https://x.com/sandmrk/status/2111059066252353949",
+          topic: "国风古装"
         },
         {
           src: "img/2111027514466504726-1.jpg",
@@ -2326,7 +2487,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "白马剑客四联",
           cat: "portrait", catName: "人物系列",
           desc: "可以看得出来 GPT image 已经很努力了。",
-          post: "https://x.com/sandmrk/status/2111027514466504726"
+          post: "https://x.com/sandmrk/status/2111027514466504726",
+          topic: "国风古装"
         },
         {
           src: "img/2111022379619303931-1.jpg",
@@ -2337,7 +2499,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "等天黑",
           cat: "portrait", catName: "人物系列",
           desc: "捕捉“等天黑”这个无所事事的慵懒瞬间。",
-          post: "https://x.com/sandmrk/status/2111022379619303931"
+          post: "https://x.com/sandmrk/status/2111022379619303931",
+          topic: "国风古装"
         },
         {
           src: "img/2110924704215449905-1.jpg",
@@ -2346,7 +2509,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "黑白双生",
           cat: "portrait", catName: "人物系列",
           desc: "一暗一明双生对比，感谢 @Sirilee2026 的提示词。",
-          post: "https://x.com/sandmrk/status/2110924704215449905"
+          post: "https://x.com/sandmrk/status/2110924704215449905",
+          topic: "国风古装"
         },
         {
           src: "img/2110922684020494490-1.jpg",
@@ -2357,7 +2521,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "凤凰巡游",
           cat: "portrait", catName: "人物系列",
           desc: "凤凰女神系列·飞行场景，感谢 @Sirilee2026 的提示词。",
-          post: "https://x.com/sandmrk/status/2110922684020494490"
+          post: "https://x.com/sandmrk/status/2110922684020494490",
+          topic: "幻想神话"
         },
         {
           src: "img/2110905335540232222-1.jpg",
@@ -2366,7 +2531,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "金剑之击",
           cat: "portrait", catName: "人物系列",
           desc: "来自 @Sirilee2026 的提示词分享，就问！飒不飒？",
-          post: "https://x.com/sandmrk/status/2110905335540232222"
+          post: "https://x.com/sandmrk/status/2110905335540232222",
+          topic: "国风古装"
         },
         {
           src: "img/2110808426536137177-1.jpg",
@@ -2375,7 +2541,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "凌空飞天",
           cat: "portrait", catName: "人物系列",
           desc: "敦煌飞天凌空旋舞，16:9 横版全身肖像。",
-          post: "https://x.com/sandmrk/status/2110808426536137177"
+          post: "https://x.com/sandmrk/status/2110808426536137177",
+          topic: "唐风"
         },
         {
           src: "img/2110751013120663835-1.jpg",
@@ -2384,7 +2551,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "凤簪梅影",
           cat: "portrait", catName: "人物系列",
           desc: "感谢 @hu2go8 提供的提示词，终于摆脱 GPT 风味了。",
-          post: "https://x.com/sandmrk/status/2110751013120663835"
+          post: "https://x.com/sandmrk/status/2110751013120663835",
+          topic: "唐风"
         },
         {
           src: "img/2110347731126595920-1.jpg",
@@ -2393,7 +2561,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "古风闺房美背",
           cat: "portrait", catName: "人物系列",
           desc: "哦豁豁，感谢 @Sirilee2026 分享这么神奇的提示词！（提示词来自 @Sirilee2026 的分享帖）",
-          post: "https://x.com/sandmrk/status/2110347731126595920"
+          post: "https://x.com/sandmrk/status/2110347731126595920",
+          topic: "国风古装"
         },
         {
           src: "img/2110310796500873308-1.jpg",
@@ -2404,7 +2573,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "凤凰苏醒",
           cat: "portrait", catName: "人物系列",
           desc: "GPT的效果不一样呢！感谢提示词哦（提示词来自 @Sirilee2026 的凤凰神女分享帖）",
-          post: "https://x.com/sandmrk/status/2110310796500873308"
+          post: "https://x.com/sandmrk/status/2110310796500873308",
+          topic: "幻想神话"
         },
         {
           src: "img/2110280131164135832-1.jpg",
@@ -2415,7 +2585,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "不小心变锦鲤了",
           cat: "portrait", catName: "人物系列",
           desc: "其实我想做金鱼的，不小心变锦鲤了",
-          post: "https://x.com/sandmrk/status/2110280131164135832"
+          post: "https://x.com/sandmrk/status/2110280131164135832",
+          topic: "幻想神话"
         },
         {
           src: "img/2110242015153963089-1.jpg",
@@ -2424,7 +2595,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "我就静静地看着你",
           cat: "portrait", catName: "人物系列",
           desc: "我就静静地看着你",
-          post: "https://x.com/sandmrk/status/2110242015153963089"
+          post: "https://x.com/sandmrk/status/2110242015153963089",
+          topic: "现代都市"
         },
         {
           src: "img/2110225953578418343-1.jpg",
@@ -2433,7 +2605,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "暗调宫廷凝视",
           cat: "portrait", catName: "人物系列",
           desc: "暗调宫廷内室，女子站立凝视远方，侧面补光保留细节的威严静默。",
-          post: "https://x.com/sandmrk/status/2110225953578418343"
+          post: "https://x.com/sandmrk/status/2110225953578418343",
+          topic: "国风古装"
         },
         {
           src: "img/2110194827279351854-1.jpg",
@@ -2444,7 +2617,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "中式诡谲美学",
           cat: "portrait", catName: "人物系列",
           desc: "中式民俗志怪美学，暗红嫁衣女子似笑非笑凝视镜头，诡谲冷艳的大特写。提示词对应四图中的 1 号风格。",
-          post: "https://x.com/sandmrk/status/2110194827279351854"
+          post: "https://x.com/sandmrk/status/2110194827279351854",
+          topic: "国风古装"
         },
         {
           src: "img/2110180333010428137-1.jpg",
@@ -2455,7 +2629,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "暗调宫廷侧影",
           cat: "portrait", catName: "人物系列",
           desc: "暗调宫廷内室，女子侧身端坐，强逆光与侧面补光下的孤寂玄幻史诗感。",
-          post: "https://x.com/sandmrk/status/2110180333010428137"
+          post: "https://x.com/sandmrk/status/2110180333010428137",
+          topic: "国风古装"
         },
         {
           src: "img/2109931756690592129-1.jpg",
@@ -2466,7 +2641,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "月下独酌",
           cat: "portrait", catName: "人物系列",
           desc: "秋夜月下水畔亭台，仕女举杯邀明月，淡紫银灰与冰蓝月夜的清冷诗意。",
-          post: "https://x.com/sandmrk/status/2109931756690592129"
+          post: "https://x.com/sandmrk/status/2109931756690592129",
+          topic: "国风古装"
         },
         {
           src: "img/2109921736913465538-1.jpg",
@@ -2477,7 +2653,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "枫林舞剑",
           cat: "portrait", catName: "人物系列",
           desc: "秋日枫林中侠女弓步刺剑，香槟金衣袂与朱红背景同色系区分，飒爽灵动。",
-          post: "https://x.com/sandmrk/status/2109921736913465538"
+          post: "https://x.com/sandmrk/status/2109921736913465538",
+          topic: "国风古装"
         },
         {
           src: "img/2109901705458721027-1.jpg",
@@ -2486,7 +2663,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "秋日枫林抚琴",
           cat: "portrait", catName: "人物系列",
           desc: "秋日黄昏古寺枫叶林，仕女抚琴，暖金夕阳与朱红枫叶交织的温婉意境。",
-          post: "https://x.com/sandmrk/status/2109901705458721027"
+          post: "https://x.com/sandmrk/status/2109901705458721027",
+          topic: "国风古装"
         },
         {
           src: "img/2109872509839659216-1.jpg",
@@ -2495,7 +2673,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "月夜敦煌飞天乐伎",
           cat: "portrait", catName: "人物系列",
           desc: "月夜敦煌石窟前，飞天乐伎闭眼弹奏琵琶，冰蓝丝绸与银白月光圆环交织，梦幻空灵的东方幻想。",
-          post: "https://x.com/sandmrk/status/2109872509839659216"
+          post: "https://x.com/sandmrk/status/2109872509839659216",
+          topic: "唐风"
         },
         {
           src: "img/2109651613652832728-1.jpg",
@@ -2504,7 +2683,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "虚幻奇幻仕女",
           cat: "portrait", catName: "人物系列",
           desc: "四种效果投票帖，1 号效果胜出并公布提示词。虚幻引擎 5 风格的东方奇幻游戏角色肖像，极近距离电影化特写，冰青纱幔与珍珠玉饰，干净发光的高调质感。",
-          post: "https://x.com/sandmrk/status/2109651613652832728"
+          post: "https://x.com/sandmrk/status/2109651613652832728",
+          topic: "国风古装"
         },
         {
           src: "img/2109558139758788651-1.jpg",
@@ -2515,7 +2695,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "闺阁梳妆",
           cat: "portrait", catName: "人物系列",
           desc: "作品的精妙之处在于\"闺阁梳妆\"的妩媚撩人——仕女双手抬至鬓边整理发簪，从铜镜中望向镜头，瞳孔放大，嘴角上扬5°，牙齿微露，带着若有似无的撩人笑意。午后暖阳从右侧窗户斜向切入，形成发丝halo与暖色光雾。f/1.4大光圈配合Pro-Mist 1/4柔光镜，高光边缘轻微扩散，肌肤柔润光泽，背景极度虚化呈奶油般散景。反色板色彩处理：暖金午后阳光与青绿窗影产生互补色反射，肌肤暗部反射环境冷色，形成独特色彩张力。画面笼罩在轻柔暖光中，纱帘形成朦胧前景遮挡，空气透视明显，如同蒙上薄纱，温柔梦幻。唐风华丽浅金抹胸，暖橙大袖衫，金步摇与珍珠耳坠。85mm镜头半身人像，人物占画面60%，三分构图，前景纱帘虚化，中景人物突出，背景闺阁渐隐。亮点：闺阁梳妆的妩媚神态，纱帘朦胧的梦幻氛围，f/1.4+Pro-Mist 1/4的柔光效果。技法：超写实电影摄影 · 午后暖金+纱帘朦胧 · 60-30-10色彩体系 · 妩媚撩人表情描写 · Pro-Mist 1/4柔光镜。技巧：用\"瞳孔放大+嘴角上扬5°+牙齿微露\"刻画妩媚神态，用\"纱帘前景+发丝halo+暖色光雾\"营造朦胧氛围，用\"人物占画面60%\"确保面部细节突出。试着改一个词：将「闺阁梳妆」换成「琴房抚琴」，「午后暖阳」换成「月色灯笼暖光」，氛围从妩媚撩人转向静谧优雅。",
-          post: "https://x.com/sandmrk/status/2109558139758788651"
+          post: "https://x.com/sandmrk/status/2109558139758788651",
+          topic: "唐风"
         },
         {
           src: "img/2109508298362003569-1.jpg",
@@ -2526,7 +2707,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "对镜试簪",
           cat: "portrait", catName: "人物系列",
           desc: "作品的精妙之处在于\"对镜试簪\"的妩媚俏皮——仕女双手抬至鬓边整理发簪，从镜中回望镜头，瞳孔明亮，嘴角上扬8°，牙齿微露，带着秋日的妩媚与俏皮。午后暖金光从右侧透入，冷青灰秋影从左下方补光，冷暖对比营造戏剧张力。60-30-10色彩精准：冷青灰秋影占60%，浅金/暖橙长袍占30%，朱红唇色与腰带占10%。身材特征含蓄：身形丰腴，纤腰盈盈一握，梨形轮廓凸显优雅身姿。服装用分号分隔：\"浅金色丝绸内搭；身形丰腴自然贴合；上沿微移\"，既保持妩媚又避免触发限制。85-105mm镜头无畸变，人物锐利，前景妆奁柔焦，层次分明。亮点：对镜回望的妩媚神态，冷暖双光的戏剧对比，分号分隔的安全技巧。技法：超写实电影摄影 · 午后暖金+秋影冷青灰 · 60-30-10色彩体系 · 回眸一笑表情描写 · 分号分隔安全技巧。技巧：用\"瞳孔明亮+嘴角上扬8°+牙齿微露\"刻画俏皮神态，用\"冷青灰60%+浅金/暖橙30%+朱红10%\"控制色彩比例，用\"浅金色丝绸内搭；身形丰腴自然贴合；上沿微移\"实现安全缓冲。试着改一个词：将「秋日暖阁」换成「春日花房」，「冷青灰」换成「柔粉绿」，氛围从妩媚俏皮转向温柔恬静。",
-          post: "https://x.com/sandmrk/status/2109508298362003569"
+          post: "https://x.com/sandmrk/status/2109508298362003569",
+          topic: "国风古装"
         },
         {
           src: "img/2109499443670307244-1.jpg",
@@ -2537,7 +2719,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "残荷独酌",
           cat: "portrait", catName: "人物系列",
           desc: "作品的精妙之处在于\"残荷独酌\"的秋意微醺——仕女独坐扁舟，手持青瓷酒盏，眼神迷离，带着秋日的慵懒与从容。冷灰蓝寒潭从下方反射，夕阳暖金从左上方斜射，冷暖对比营造戏剧张力。60-30-10色彩精准：冷灰蓝寒潭与秋雨占60%，暖赭石残荷与长袍占30%，暖金夕阳与枫叶占10%。微表情细腻：瞳孔放大，眼睑半阖，眉头舒展，嘴角上扬2°，面颊泛红粉色。身材特征含蓄：身形曲线自然优美，纤腰盈盈一握，梨形轮廓凸显优雅身姿。85-105mm镜头无畸变，人物锐利，前景残荷柔焦，层次分明。亮点：残荷听雨的秋意氛围，微醺朦胧的撩人神态，冷暖双光的戏剧对比。技法：超写实电影摄影 · 夕阳暖金+寒潭冷蓝 · 60-30-10色彩体系 · 微醺朦胧表情描写。技巧：用\"瞳孔放大+眼睑半阖+嘴角上扬2°\"刻画微醺神态，用\"冷灰蓝60%+暖赭石30%+暖金10%\"控制色彩比例，用\"一手持盏+一手挽袖\"确保身形不遮挡。试着改一个词：将「残荷秋雨」换成「银杏金黄」，「冷灰蓝」换成「暖金黄」，氛围从萧瑟微醺转向明媚慵懒。",
-          post: "https://x.com/sandmrk/status/2109499443670307244"
+          post: "https://x.com/sandmrk/status/2109499443670307244",
+          topic: "国风古装"
         },
         {
           src: "img/2109302190645117104-1.jpg",
@@ -2546,7 +2729,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "倚树抚发",
           cat: "portrait", catName: "人物系列",
           desc: "作品的精妙之处在于\"倚树抚发\"的秋夜妩媚——仕女微侧倚靠桂树，一手抬至鬓边轻抚发梢，另一手自然垂落身侧，身形曲线尽显，不遮挡。双眼微睁，瞳孔放大，眼神迷离妩媚，嘴角上扬5°，牙齿微露，带着若有似无的撩人笑意。暮色冷蓝光从右上方洒落，左脸颊暖金灯笼光映照，右脸颊冷蓝夕晖，冷暖渐变营造戏剧张力。60-30-10色彩精准：暖金琥珀桂花与灯火占60%，月白长袍与肌肤占30%，冷蓝灰暮色占10%。金桂飘落如金色尘埃，回廊灯火初上，远处暮色渐隐。85-105mm镜头无畸变，人物锐利，前景桂花柔焦，层次分明。亮点：指尖抚发的慵懒姿态，暖金+冷蓝暮色双光对比，金桂飘落的秋夜氛围。技法：超写实电影摄影 · 暮色冷暖渐变 · 60-30-10色彩体系 · 妩媚撩人微表情描写。技巧：用\"瞳孔放大+眉头微蹙+嘴角上扬5°+牙齿微露\"刻画妩媚神态，用\"暖金琥珀60%+月白30%+冷蓝灰10%\"控制色彩比例，用\"一手抚发+一手垂落\"确保身形不遮挡。试着改一个词：将「秋暮桂花」换成「雪夜红梅」，「暖金琥珀」换成「冷银月光」，氛围从慵懒妩媚转向清冷撩人。",
-          post: "https://x.com/sandmrk/status/2109302190645117104"
+          post: "https://x.com/sandmrk/status/2109302190645117104",
+          topic: "国风古装"
         },
         {
           src: "img/2109274612605276236-1.jpg",
@@ -2557,7 +2741,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "烟雨长廊",
           cat: "portrait", catName: "人物系列",
           desc: "作品的精妙之处在于\"妩媚撩人\"的眼神与姿态——仕女漫步烟雨长廊，双眼微睁，瞳孔放大，眼神迷离而妩媚，嘴角上扬5°，牙齿微露，带着若有似无的撩人笑意。一手高举油纸伞斜架肩头，另一手轻捏裙摆前行，双手自然垂落不遮挡身形，优雅S曲线尽显。冷灰蓝散射光从上方洒落，面部呈现冷白色调；远处灯笼暖橙从右下方补光，冷暖对比营造戏剧张力。60-30-10色彩精准：冷灰蓝烟雨占60%，淡青灰长袍与肌肤占30%，暖橙灯笼点缀占10%。微表情细腻：眼睑微张，眉头微蹙，眉尾上扬，嘴角上扬5°，面颊泛淡粉色。身材特征含蓄：身形曲线自然优美，纤腰盈盈一握，梨形轮廓凸显优雅身姿。85-105mm镜头无畸变，人物锐利，前景雨丝柔焦，层次分明。亮点：妩媚撩人的眼神互动，冷灰蓝+暖橙双光对比，不遮挡身形的优雅姿态。技法：超写实电影摄影 · 阴天散射光+灯笼暖橙 · 60-30-10色彩体系 · 妩媚撩人微表情描写。技巧：用\"瞳孔放大+眉头微蹙+嘴角上扬5°+牙齿微露\"刻画妩媚神态，用\"冷灰蓝60%+淡青灰30%+暖橙10%\"控制色彩比例，用\"一手举伞+一手捏裙摆\"确保身形不遮挡。试着改一个词：将「江南烟雨」换成「春日桃花」，「冷灰蓝」换成「暖金粉」，氛围从清冷妩媚转向明媚撩人。",
-          post: "https://x.com/sandmrk/status/2109274612605276236"
+          post: "https://x.com/sandmrk/status/2109274612605276236",
+          topic: "国风古装"
         },
         {
           src: "img/2109158282028003736-1.jpg",
@@ -2568,7 +2753,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "整理发簪",
           cat: "portrait", catName: "人物系列",
           desc: "作品的精妙之处在于\"整理发簪\"的优雅动态——双手抬起至耳畔与头顶，左手轻扶凤冠花枝，右手整理发簪步摇，手肘自然抬起，微微侧头，展现女子梳妆时的优美身姿。超写实CG人像融合唐风宫廷美学，鎏金凤冠与流苏在晨光中闪烁，冷白肌肤与胭脂粉华服形成温润对比。晨光暖金从右侧透过窗棂，冷青蓝灰辅光从左侧补充暗部，面部呈现细腻光影过渡。浅景深虚化背景，隐约可见铜镜屏风，珠链步摇前后形成虚实层次。表情专注优雅，眼神柔和，嘴角微扬，沉浸于梳妆的私密时刻。亮点：双手整理发簪的优雅姿态，晨光冷暖双光，超写实CG质感。技法：超写实CG人像 · 晨光冷暖双光 · 浅景深虚化 · 低饱和粉金色调。技巧：用\"双手抬起整理发簪+微微侧头\"营造优雅动态，用\"晨光透过窗棂+冷青蓝灰辅光\"营造电影级光影，用\"浅景深+虚化背景\"突出人物主体。试着改一个词：将「晨光梳妆」换成「月下对镜」，「暖金晨光」换成「冷银月光」，氛围从温暖转向清冷。",
-          post: "https://x.com/sandmrk/status/2109158282028003736"
+          post: "https://x.com/sandmrk/status/2109158282028003736",
+          topic: "唐风"
         },
         {
           src: "img/2109079312754504003-1.jpg",
@@ -2579,7 +2765,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "桂香慵懒",
           cat: "portrait", catName: "人物系列",
           desc: "精妙在于\"慵懒姿态\"与\"秋日闲适\"的融合——侧卧案头，一手支颐，身体曲线自然流淌成优雅S形，梨形轮廓在丝绸下若隐若现。表情闲适，眼神半阖，嘴角微扬，沉浸于桂花飘香的午后。配饰统一桂花主题，窗外花瓣飘入，体积光营造动静对比。60-30-10色彩精准，伦勃朗光营造电影感。亮点：侧卧展现匀称身材，表情闲适，配饰统一桂花，窗外桂花营造氛围。技法：超写实人像 · 85-105mm镜头 · 60-30-10色彩 · 伦勃朗光 · 侧卧S曲线。技巧：用\"reclining accentuates pear-shaped contour\"展现身材，用\"eyes half-closed\"营造闲适，用\"osmanthus drift\"增加动态。试着改一个词：将「午后」换成「月夜」，氛围从闲适转向幽思。",
-          post: "https://x.com/sandmrk/status/2109079312754504003"
+          post: "https://x.com/sandmrk/status/2109079312754504003",
+          topic: "国风古装"
         },
         {
           src: "img/2108966626750329187-1.jpg",
@@ -2590,7 +2777,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "伏窗赏桂",
           cat: "portrait", catName: "人物系列",
           desc: "精妙在于\"工笔线描\"与\"诗意叙事\"的完美融合——少女伏窗凝视桂花，堕马髻配金步摇，宋代褙子月白色，衣纹线条流畅自然。矿物颜料色彩典雅：月白40%、淡粉20%、金色15%，低饱和度营造古典韵味。边角构图大胆：人物占40%位于右下角，左上角大量留白营造空灵意境。表情含蓄典雅，眼神专注，嘴角微扬，少女心事如桂花飘香。亮点：工笔线描细腻流畅，矿物颜料色彩典雅，边角构图留白意境。技法：工笔重彩 · 矿物颜料 · 边角构图 · 宣纸质感。技巧：用\"线条粗细变化，主轮廓线略粗，细节线条纤细\"营造工笔质感，用\"色彩典雅和谐，低饱和度\"控制色调，用\"大量留白于左上角\"营造古典意境。试着改一个词：将「秋日桂花」换成「春日桃花」，「月白褙子」换成「桃粉襦裙」，氛围从清雅转向明媚。",
-          post: "https://x.com/sandmrk/status/2108966626750329187"
+          post: "https://x.com/sandmrk/status/2108966626750329187",
+          topic: "国风古装"
         },
         {
           src: "img/2108856555341054245-1.jpg",
@@ -2600,7 +2788,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "云海御剑",
           cat: "portrait", catName: "人物系列",
           desc: "御剑系列定稿：全身御铜剑凌空飞行于云海之上，身子前倾30度，人物仅占画面30-35%，在广阔云海中显得渺小而锐利；左手剑诀、右手向后弯曲浮于身后，云海天宫铺展。作者原话：调个提示词还是真不容易啊，更加敬佩那些无私奉献的提示词大神了——这幅是定稿版。",
-          post: "https://x.com/sandmrk/status/2108856555341054245"
+          post: "https://x.com/sandmrk/status/2108856555341054245",
+          topic: "国风古装"
         },
         {
           src: "img/2108854169671201007-1.jpg",
@@ -2610,7 +2799,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "剑诀凌云",
           cat: "portrait", catName: "人物系列",
           desc: "精妙在于\"优雅曲线\"与\"速度张力\"的平衡——左手剑诀弯曲置于胸前，从手肘到指尖形成优雅弧线，金色光效暗示施法；右手至于背部腰间，形成和谐对称。一动一静，一攻一守，但都保持优雅曲线。完美人体比例，无透视畸变，无缩短，纯粹和谐美感。面部描写精确到毛孔、绒毛、细纹，头发碎发横穿眉毛眼睛，边缘运动模糊营造速度感而不破坏人物结构。亮点：剑诀弯曲优雅曲线，完美人体比例，超写实面部细节，边缘模糊速度感。技法：优雅曲线手势 · 完美人体比例 · 边缘运动模糊 · SMOOTHNESS CONTROL。技巧：用\"bent gracefully at wrist, held in front of chest\"替代\"extended pointing forward\"，用\"perfect human proportions, harmonious body ratios\"替代透视描述，用\"No perspective distortion, no foreshortening\"明确排除畸变。试着改一个词：将「剑诀金色」换成「冰蓝剑气」，「黄昏」换成「月夜」，氛围从热烈转向清冷。",
-          post: "https://x.com/sandmrk/status/2108854169671201007"
+          post: "https://x.com/sandmrk/status/2108854169671201007",
+          topic: "国风古装"
         },
         {
           src: "img/2108838323704025411-1.jpg",
@@ -2621,7 +2811,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "御剑飞仙",
           cat: "portrait", catName: "人物系列",
           desc: "精妙在于\"速度感\"的克制表达——不用运动模糊，而是通过衣袂飘动、发丝飞扬、云雾流动、朱砂剑穗水平拖尾来暗示高速飞行。柔光处理精准：黄昏逆光勾勒出人物轮廓与剑刃，云层体积光营造仙境氛围，面部用柔和补光避免阴影过重。叙事姿态点睛：少女回眸远眺天宫，暗示\"来处\"与\"去处\"，瞬间提升故事深度。亮点：速度感通过动态织物+云雾流动表达，回眸姿态暗示叙事，朱砂红作为视觉焦点。技法：写实仙侠 · 黄昏逆光柔光 · 动态织物模拟 · 朱砂红强调色。技巧：用\"衣袂飘动+发丝飞扬+剑穗拖尾\"表达速度，比运动模糊更有质感。人物回眸但不直视观众，暗示\"来处\"与\"去处\"。试着改一个词：将「黄昏」换成「月夜」，「天宫」换成「云海仙山」，氛围从壮丽转向清冷孤绝。",
-          post: "https://x.com/sandmrk/status/2108838323704025411"
+          post: "https://x.com/sandmrk/status/2108838323704025411",
+          topic: "国风古装"
         },
         {
           src: "img/2108829914950697191-1.jpg",
@@ -2632,7 +2823,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "栾树少女",
           cat: "portrait", catName: "人物系列",
           desc: "精妙在于人物与环境的比例关系——少女仅占30%，栾树占据70%，瞬间营造出\"人在画中游\"的诗意纵深。栾树特征精准捕捉：金黄花序与红色灯笼状果实形成色彩对比，配饰设计（金簪=果实形、花钿=灯笼形）与场景呼应，形成完整叙事闭环。人物仰视果实的姿态比直视观众更有故事感，瞬间提升含蓄美感。亮点：人物30%+环境70%的比例，栾树果实（灯笼形）成为视觉焦点，配饰与场景主题呼应。技法：有限三色克制 · 仰视姿态叙事 · 果实形态呼应 · 分层纵深构图。技巧：人物占比小于50%时，用\"仰视/伸手/回望\"等姿态引导视线，避免人物被环境吞没。试着改一个词：将「午后阳光」换成「晨雾」，「仰视果实」换成「拾起落果」，氛围从秋日闲适转向清晨幽思。",
-          post: "https://x.com/sandmrk/status/2108829914950697191"
+          post: "https://x.com/sandmrk/status/2108829914950697191",
+          topic: "国风古装"
         },
         {
           src: "img/2108576201896054858-1.jpg",
@@ -2641,7 +2833,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "桂花仕女",
           cat: "portrait", catName: "人物系列",
           desc: "精妙在于\"风情万种\"的克制表达——少女微微含笑、视线轻垂，不直视观众却更有叙事张力。桂花主题贯穿全局：金簪、花钿、玉佩、衣纹刺绣皆呼应场景，形成完整叙事闭环。冷暖双光（午后暖金 vs 园林冷绿）营造电影感温度分层，桂花飞舞的动态与人物静态形成对比，瞬间提升诗意深度。亮点：桂花主题配饰与场景呼应，\"微微笑\"的含蓄风情比直视观众更有叙事张力。技法：有限三色克制 · 伦勃朗光电影感 · 桂花主题贯穿 · 动静对比叙事。技巧：用「desaturated mineral pigment tones only」约束色彩，人物视线\"轻垂\"而非直视观众，能瞬间提升含蓄美感。试着改一个词：将「午后阳光」换成「月光」，「桂花飞舞」换成「桂花落满肩头」，氛围从秋日闲适转向月夜幽思。",
-          post: "https://x.com/sandmrk/status/2108576201896054858"
+          post: "https://x.com/sandmrk/status/2108576201896054858",
+          topic: "国风古装"
         },
         {
           src: "img/2108543507799667155-1.jpg",
@@ -2652,7 +2845,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "铜镜霜菊",
           cat: "portrait", catName: "人物系列",
           desc: "唐代工笔仕女图：婚礼前夜，年轻贵族女子坐于古铜镜前，目光越过镜面飘向半开窗外的霜菊。（作者原话：此前帖子提示词贴错了，本帖为更正后的正确提示词。）",
-          post: "https://x.com/sandmrk/status/2108543507799667155"
+          post: "https://x.com/sandmrk/status/2108543507799667155",
+          topic: "唐风"
         },
         {
           src: "img/2108532672780022005-1.jpg",
@@ -2661,7 +2855,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "银杏林仕女",
           cat: "portrait", catName: "人物系列",
           desc: "精妙在于配饰的主题统一——金簪、花钿、玉佩都围绕银杏/菊花展开，与秋日场景形成叙事闭环。冷暖双光克制对冲，夕阳透过银杏冠洒下琥珀色伦勃朗光，金属配饰捕捉光斑增加层次。人物占50%但通过披帛、玉佩、香囊的细节叙事保持呼吸感，视线向上而非直视观众，瞬间提升诗意深度。亮点：配饰主题统一（银杏/菊花），与场景形成叙事闭环，克制而精致。技法：有限三色克制 · 伦勃朗光电影感 · 配饰主题呼应 · 分层叙事纵深。技巧：配饰设计围绕场景主题（银杏/菊花），材质统一（金+玉+珍珠），数量克制（簪1+梳1+钿1+镯2+戒1），避免堆砌。试着改一个词：将「金簪」换成「玉簪」，「花钿」换成「珍珠额链」，氛围从秋日华贵转向清冷素雅。",
-          post: "https://x.com/sandmrk/status/2108532672780022005"
+          post: "https://x.com/sandmrk/status/2108532672780022005",
+          topic: "国风古装"
         },
         {
           src: "img/2108215971517530364-1.jpg",
@@ -2672,7 +2867,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "金桂青黛",
           cat: "portrait", catName: "人物系列",
           desc: "一树金桂，一袭青黛朱砂。\n秋色落进眉间，温柔又明艳。\n她像从旧时光里走来，带着一身秋意。\n不争春色，却自有一眼惊艳。\n这一刻，恰好是古风女主该有的样子。",
-          post: "https://x.com/sandmrk/status/2108215971517530364"
+          post: "https://x.com/sandmrk/status/2108215971517530364",
+          topic: "国风古装"
         },
         {
           src: "img/2108038976762425810-1.jpg",
@@ -2681,7 +2877,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "哪吒妹妹·16宫格姿势图",
           cat: "portrait", catName: "人物系列",
           desc: "娜吒妹妹刚学了不少知识，分享一下各种姿势给大家学习下各种姿势，哈哈哈哈挺好玩的",
-          post: "https://x.com/sandmrk/status/2108038976762425810"
+          post: "https://x.com/sandmrk/status/2108038976762425810",
+          topic: "幻想神话"
         },
         {
           src: "img/2107738941478838774-1.jpg",
@@ -2690,7 +2887,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "月亮灯的愿望",
           cat: "portrait", catName: "人物系列",
           desc: "怀抱着明式椅子上的一盏发光月亮灯——如果你今晚能在它上面许一个愿，你会许下什么愿望？提示词来自所引用原帖 @Kunda623270 的公开分享。",
-          post: "https://x.com/sandmrk/status/2107738941478838774"
+          post: "https://x.com/sandmrk/status/2107738941478838774",
+          topic: "国风古装"
         },
         {
           src: "img/2107725476823433521-1.jpg",
@@ -2699,7 +2897,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "花市试簪之二",
           cat: "portrait", catName: "人物系列",
           desc: "她身着改良版半臂宫衣汉服，抬臂试戴花卉发簪，脸微侧向右，唇角微翘望着右前方的镜子。前景是凌乱而有生活气息的摊位，左上方挂着写有「花市」二字的布旗。",
-          post: "https://x.com/sandmrk/status/2107725476823433521"
+          post: "https://x.com/sandmrk/status/2107725476823433521",
+          topic: "国风古装"
         },
         {
           src: "img/2107723667643957531-1.jpg",
@@ -2708,7 +2907,8 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
           title: "花市试簪之一",
           cat: "portrait", catName: "人物系列",
           desc: "花市摊位前，她抬起右手，细白指尖轻触发髻上的花簪，目光落在身侧红木雕花立镜里的自己。案上是雕花首饰盒、各式发簪与一瓶粉白小花，背景是虚化的人流与集市棚顶。",
-          post: "https://x.com/sandmrk/status/2107723667643957531"
+          post: "https://x.com/sandmrk/status/2107723667643957531",
+          topic: "国风古装"
         }
       ];
 
@@ -3274,35 +3474,80 @@ post: "https://x.com/sandmrk/status/2114583727145988420"
         if (hashNo >= 1 && hashNo <= WORKS.length) openLb(WORKS.length - hashNo, null);
       }
 
-      /* ---------- 展厅搜索 ---------- */
+      /* ---------- 展厅筛选：专题签 + 搜索（AND 叠加，同一处过滤） ---------- */
       var searchInput = document.getElementById("searchInput");
       var searchEmpty = document.getElementById("searchEmpty");
       var galleryNote = document.getElementById("galleryNote");
       var noteDefault = galleryNote ? galleryNote.innerHTML : "";
-      searchInput.addEventListener("input", function () {
-        if (currentPage !== "gallery") return;
+      var TOPIC_ORDER = ["国风古装", "唐风", "幻想神话", "其他", "现代都市", "水景", "机器人与机甲", "旗袍民国"];
+      var currentTopic = "";
+      var topicRow = document.getElementById("topicRow");
+      function buildTopicChips() {
+        if (!topicRow) return;
+        var counts = {};
+        WORKS.forEach(function (w) { if (w.topic) counts[w.topic] = (counts[w.topic] || 0) + 1; });
+        var defs = [{ name: "全部", topic: "", n: WORKS.length }];
+        TOPIC_ORDER.forEach(function (t) { defs.push({ name: t, topic: t, n: counts[t] || 0 }); });
+        defs.forEach(function (d) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "topic-chip" + (d.topic === currentTopic ? " on" : "");
+          btn.setAttribute("data-topic", d.topic);
+          btn.setAttribute("aria-pressed", d.topic === currentTopic ? "true" : "false");
+          btn.textContent = d.name;
+          var n = document.createElement("span");
+          n.className = "topic-n";
+          n.textContent = d.n;
+          btn.appendChild(n);
+          btn.addEventListener("click", function () {
+            currentTopic = d.topic;
+            topicRow.querySelectorAll(".topic-chip").forEach(function (b) {
+              var on = b.getAttribute("data-topic") === currentTopic;
+              b.classList.toggle("on", on);
+              b.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+            applyGalleryFilter();
+          });
+          topicRow.appendChild(btn);
+        });
+      }
+      function applyGalleryFilter() {
         var raw = searchInput.value.trim();
         var q = raw.toLowerCase();
-        if (!q) {
-          for (var k = 0; k < grid.children.length; k++) grid.children[k].style.display = "";
+        var found = 0;
+        WORKS.forEach(function (w, i) {
+          var hitTopic = !currentTopic || w.topic === currentTopic;
+          var hitQ = true;
+          if (q) {
+            var hay = (w.title + "\n" + (w.desc || "") + "\n" + (w.alt || "")).toLowerCase();
+            hitQ = hay.indexOf(q) !== -1;
+          }
+          var hit = hitTopic && hitQ;
+          if (grid.children[i]) grid.children[i].style.display = hit ? "" : "none";
+          if (hit) found++;
+        });
+        if (!currentTopic && !q) {
           searchEmpty.hidden = true;
           if (galleryNote) galleryNote.innerHTML = noteDefault;
           return;
         }
-        var found = 0;
-        WORKS.forEach(function (w, i) {
-          var hay = (w.title + "\n" + (w.desc || "") + "\n" + (w.alt || "")).toLowerCase();
-          var hit = hay.indexOf(q) !== -1;
-          if (grid.children[i]) grid.children[i].style.display = hit ? "" : "none";
-          if (hit) found++;
-        });
-        if (galleryNote) galleryNote.textContent = "找到 " + found + " 幅 · 关键词「" + raw + "」";
+        var parts = [];
+        if (currentTopic) parts.push("专题「" + currentTopic + "」");
+        if (q) parts.push("关键词「" + raw + "」");
+        if (galleryNote) galleryNote.textContent = "找到 " + found + " 幅 · " + parts.join(" · ");
         if (found === 0) {
-          searchEmpty.textContent = "没有找到「" + raw + "」——换个词试试，或清空搜索看全部。";
+          if (currentTopic && q) searchEmpty.textContent = "专题「" + currentTopic + "」下没有找到「" + raw + "」——换个词试试，或点「全部」看所有专题。";
+          else if (currentTopic) searchEmpty.textContent = "专题「" + currentTopic + "」下暂无作品。";
+          else searchEmpty.textContent = "没有找到「" + raw + "」——换个词试试，或清空搜索看全部。";
           searchEmpty.hidden = false;
         } else {
           searchEmpty.hidden = true;
         }
+      }
+      buildTopicChips();
+      searchInput.addEventListener("input", function () {
+        if (currentPage !== "gallery") return;
+        applyGalleryFilter();
       });
       document.getElementById("lbClose").addEventListener("click", closeLb);
       document.getElementById("lbPrev").addEventListener("click", function () { show(current - 1); });
