@@ -227,6 +227,22 @@
       .hero-verse span { display: block; white-space: nowrap; }
       .hero-verse .v-lead { color: var(--ink); font-weight: 900; }
       .hero-verse b { color: var(--cinnabar); font-weight: 900; }
+      /* 卷首逐行入场：标题与竖排诗逐行淡入上浮，每行错开约 0.12s、总时长约 1.2s，终态与静止态完全一致 */
+      .hero .over, .hero h1 .h-zh, .hero h1 .h-en, .hero-verse span, .hero .seal {
+        animation: hero-in 0.36s cubic-bezier(0.22, 0.61, 0.21, 1) both;
+      }
+      .hero h1 .h-en { animation-delay: 0.12s; }
+      .hero-verse span:nth-child(1) { animation-delay: 0.24s; }
+      .hero-verse span:nth-child(2) { animation-delay: 0.36s; }
+      .hero-verse span:nth-child(3) { animation-delay: 0.48s; }
+      .hero-verse span:nth-child(4) { animation-delay: 0.6s; }
+      .hero-verse span:nth-child(5) { animation-delay: 0.72s; }
+      .hero-verse span:nth-child(6) { animation-delay: 0.84s; }
+      .hero .seal { animation-delay: 0.84s; }
+      @keyframes hero-in {
+        from { opacity: 0; transform: translateY(9px); }
+        to { opacity: 1; transform: none; }
+      }
       /* 桌面卷首：标题与导语左右分栏、下缘对齐，右侧竖排题字留出呼吸位 */
       @media (min-width: 901px) {
         .hero {
@@ -358,6 +374,8 @@
         .card:hover img { transform: scale(1.02); }
       }
       .card img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 28%; color: transparent; font-size: 0; }
+      /* 卡片微倾斜复位：倾斜本体由脚本逐帧写入 transform，鼠标离开时靠此过渡平滑归零 */
+      .card.tilt-reset { transition: transform 0.3s ease, box-shadow 0.3s ease; }
       .card .plaque { padding: 14px 6px 15px; }
       .card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 9px; }
       .card .no { font-family: "Noto Serif SC", serif; font-weight: 600; font-size: 14px; letter-spacing: 0.22em; color: var(--ink-3); font-variant-numeric: tabular-nums; }
@@ -514,6 +532,17 @@
         background: #0d0a05; color: #ece2c6;
       }
       .lightbox.open { display: flex; }
+      /* 灯箱缩放开合：打开时 figure 自 0.98 轻轻放大淡入到位，关闭时脚本短暂加 .closing 反向收回 */
+      .lightbox.open figure { animation: lb-in 0.28s cubic-bezier(0.22, 0.61, 0.21, 1) both; }
+      .lightbox.closing figure { animation: lb-out 0.26s ease both; }
+      @keyframes lb-in {
+        from { opacity: 0; transform: scale(0.98); }
+        to { opacity: 1; transform: none; }
+      }
+      @keyframes lb-out {
+        from { opacity: 1; transform: scale(1); }
+        to { opacity: 0; transform: scale(0.98); }
+      }
       .lb-bar {
         flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px;
         padding: max(10px, env(safe-area-inset-top)) 14px 10px;
@@ -662,6 +691,9 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .rv.in { animation: none; }
+        .hero .over, .hero h1 .h-zh, .hero h1 .h-en, .hero-verse span, .hero .seal { animation: none; }
+        .lightbox.open figure, .lightbox.closing figure { animation: none; }
+        .card.tilt-reset { transition: none; }
         .menu-panel.open { animation: none; }
         .menu-btn .chev { transition: none; }
         .card img { transition: none; }
@@ -3263,19 +3295,29 @@ topic: "国风古装"
         var pr = vlbVideo.play();
         if (pr && pr.catch) pr.catch(function () {});
       }
+      var vlbCloseTimer = null;
       function openVlb(i, trigger) {
+        if (vlbCloseTimer) { clearTimeout(vlbCloseTimer); vlbCloseTimer = null; vlb.classList.remove("closing"); }
         vLastFocus = trigger || document.activeElement;
         vShow(i);
         vlb.classList.add("open");
         document.body.style.overflow = "hidden";
         document.getElementById("vlbClose").focus();
       }
-      function closeVlb() {
+      function finishCloseVlb() {
+        vlbCloseTimer = null;
         vlb.classList.remove("open");
+        vlb.classList.remove("closing");
         document.body.style.overflow = "";
-        try { vlbVideo.pause(); } catch (e) {}
         try { history.replaceState(null, "", "#videos"); } catch (e) {}
         if (vLastFocus) vLastFocus.focus();
+      }
+      function closeVlb() {
+        if (vlbCloseTimer) return;
+        try { vlbVideo.pause(); } catch (e) {}
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finishCloseVlb(); return; }
+        vlb.classList.add("closing");
+        vlbCloseTimer = setTimeout(finishCloseVlb, 260);
       }
       document.querySelectorAll("[data-vopen]").forEach(function (el) {
         el.addEventListener("click", function () {
@@ -3462,18 +3504,28 @@ topic: "国风古装"
         preloadWork(current + 1);
         try { history.replaceState(null, "", "#no-" + (WORKS.length - current)); } catch (e) {}
       }
+      var lbCloseTimer = null;
       function openLb(i, trigger) {
+        if (lbCloseTimer) { clearTimeout(lbCloseTimer); lbCloseTimer = null; lb.classList.remove("closing"); }
         lastFocus = trigger || document.activeElement;
         show(i);
         lb.classList.add("open");
         document.body.style.overflow = "hidden";
         document.getElementById("lbClose").focus();
       }
-      function closeLb() {
+      function finishCloseLb() {
+        lbCloseTimer = null;
         lb.classList.remove("open");
+        lb.classList.remove("closing");
         document.body.style.overflow = "";
         try { history.replaceState(null, "", "#gallery"); } catch (e) {}
         if (lastFocus) lastFocus.focus();
+      }
+      function closeLb() {
+        if (lbCloseTimer) return;
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { finishCloseLb(); return; }
+        lb.classList.add("closing");
+        lbCloseTimer = setTimeout(finishCloseLb, 260);
       }
       document.querySelectorAll("[data-open]").forEach(function (el) {
         el.addEventListener("click", function () {
@@ -3729,6 +3781,59 @@ topic: "国风古装"
       } else {
         rvEls.forEach(function (el) { el.classList.add("in"); });
       }
+
+      /* ---------- 动效：数字计数（首次载入）与卡片微倾斜（仅桌面细指针） ---------- */
+      var REDUCED_MOTION = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      /* 计数递增：从 0 滚到 WORKS.length / VIDEOS.length 实际值，约 1s、ease-out 收尾，只播这一次；
+         计数文案若被搜索/筛选替换（元素已脱离文档），立即停笔，终值由 noteDefault 原样呈现 */
+      (function () {
+        if (REDUCED_MOTION) return;
+        function countUp(el, target) {
+          if (!el || !target) return;
+          var start = null;
+          function step(ts) {
+            if (!el.isConnected) return;
+            if (start === null) start = ts;
+            var p = Math.min((ts - start) / 1000, 1);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 3)));
+            if (p < 1) requestAnimationFrame(step);
+          }
+          el.textContent = "0";
+          requestAnimationFrame(step);
+        }
+        countUp(document.getElementById("workCount"), WORKS.length);
+        countUp(document.getElementById("videoCount"), VIDEOS.length);
+      })();
+      /* 卡片微倾斜：最大约 ±3°，rAF 节流；倾斜只写卡片容器 transform，不新增覆盖层、不拦视频操作 */
+      (function () {
+        var fineMq = window.matchMedia("(min-width: 901px) and (pointer: fine)");
+        if (REDUCED_MOTION || !fineMq.matches) return;
+        document.querySelectorAll(".card").forEach(function (card) {
+          var raf = 0, rx = 0, ry = 0, resetTimer = 0;
+          card.addEventListener("pointermove", function (e) {
+            if (!fineMq.matches) return;
+            var r = card.getBoundingClientRect();
+            if (!r.width || !r.height) return;
+            ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+            rx = (0.5 - (e.clientY - r.top) / r.height) * 6;
+            if (raf) return;
+            raf = requestAnimationFrame(function () {
+              raf = 0;
+              card.style.animation = "none"; /* 滚动渐入动画的填充态会压住倾斜 transform，首次悬停时让位 */
+              card.classList.remove("tilt-reset");
+              card.style.transform = "perspective(900px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
+            });
+          });
+          card.addEventListener("pointerleave", function () {
+            if (raf) { cancelAnimationFrame(raf); raf = 0; }
+            if (!card.style.transform) return;
+            card.classList.add("tilt-reset");
+            card.style.transform = "";
+            if (resetTimer) clearTimeout(resetTimer);
+            resetTimer = setTimeout(function () { card.classList.remove("tilt-reset"); }, 320);
+          });
+        });
+      })();
     </script>
   </body>
 </html>
